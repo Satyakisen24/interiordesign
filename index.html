@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interior Design Websites — Portfolio Showcase</title>
+  <title>Dream Home Interior &amp; 3D Architectural Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,27 +18,27 @@
       place-items: center;
       padding: 2.5rem 1.25rem;
     }
-    .wrap { width: min(1140px, 100%); }
-    .header { text-align: center; margin-bottom: 2.75rem; }
+    .wrap { width: min(1220px, 100%); }
+    .header { text-align: center; margin-bottom: 2.5rem; }
     .header small {
       display: inline-block;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       font-size: 0.72rem;
       color: #d6b27c;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
     h1 {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
       font-weight: 500;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
-    .header p { color: rgba(246, 242, 235, 0.72); max-width: 56ch; margin-inline: auto; }
+    .header p { color: rgba(246, 242, 235, 0.74); max-width: 60ch; margin-inline: auto; line-height: 1.6; }
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.6rem;
     }
     .card {
       background: #1e1b18;
@@ -47,53 +47,105 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease;
     }
-    .card:hover { transform: translateY(-6px); border-color: #d6b27c; }
-    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-    .body { padding: 1.75rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; }
-    .tag { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #d6b27c; }
-    h2 { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 500; }
-    .body p { font-size: 0.92rem; color: rgba(246, 242, 235, 0.76); line-height: 1.6; }
+    .card.featured {
+      grid-column: 1 / -1;
+      border-color: #d6b27c;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+    .card:hover { transform: translateY(-5px); border-color: #d6b27c; }
+    .card img { width: 100%; height: 100%; min-height: 210px; aspect-ratio: 16 / 10; object-fit: cover; }
+    .body { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.72rem; flex: 1; }
+    .tag { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #d6b27c; font-weight: 700; }
+    h2 { font-family: "Cormorant Garamond", serif; font-size: 1.85rem; font-weight: 500; line-height: 1.15; }
+    .body p { font-size: 0.88rem; color: rgba(246, 242, 235, 0.76); line-height: 1.58; }
     .cta {
       margin-top: auto;
       display: inline-flex;
       justify-content: center;
-      padding: 0.85rem 1.4rem;
+      padding: 0.82rem 1.35rem;
       border-radius: 999px;
       background: #f6f2eb;
       color: #141210;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: background 0.25s ease;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: background 0.22s ease;
     }
-    .cta:hover { background: #d6b27c; }
+    .card.featured .cta { background: #d6b27c; }
+    .cta:hover { background: #ebd1a3; }
+    @media (max-width: 820px) {
+      .card.featured { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="header">
-      <small>Dual Interior Architecture Showcase</small>
-      <h1>Two Distinct Interior Design Websites</h1>
-      <p>Select either studio website below to explore bespoke interior architecture, material libraries, room engineering standards, and interactive planning tools.</p>
+      <small>Dream Home Interior • Kolkata &amp; Architectural Portfolio</small>
+      <h1>Interactive 3D Interior &amp; Elevation Showcase</h1>
+      <p>Launch the primary Dream Home Interior 3D Studio (1–4 BHK layouts, Bathrooms, Dining, Balcony, Color Palettes, Furniture &amp; WhatsApp Client Portal) or explore our dedicated floorplan and showcase sites below.</p>
     </div>
+
     <div class="cards">
+      <article class="card featured">
+        <img src="dream-home-interior/assets/full-home.jpg" alt="Dream Home Interior 3D Studio Kolkata" />
+        <div class="body">
+          <span class="tag">Featured Live Website • Client Register &amp; 3D Configurator</span>
+          <h2>Dream Home Interior — Kolkata (3D Studio)</h2>
+          <p>Interactive 1BHK, 2BHK, 3BHK &amp; 4BHK 3D layouts plus dedicated Living, Kitchen, Dining Room, Bedroom, Bathroom &amp; Balcony views with twin-leaf internal room walls, customizable Wall/Floor/Light/Fittings/Upholstery palettes, Payment Terms, Distance Consultation Calculator, and WhatsApp Client Registration.</p>
+          <a class="cta" href="dream-home-interior/index.html">Launch Dream Home Interior 3D →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="dream-home-interior/assets/floorplan-unit2.jpg" alt="Unit 2 2BHK Floorplan 3D" />
+        <div class="body">
+          <span class="tag">Floorplan 3D • 2BHK Unit 2</span>
+          <h2>Unit 2 Floorplan (3D Model)</h2>
+          <p>True-to-scale 2BHK architectural layout with Top View, Cutaway/Full walls, custom color palettes, and 12 toggleable furniture items.</p>
+          <a class="cta" href="unit2-floorplan-3d/index.html">Launch Unit 2 3D →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="deka-front-elevation-3d/assets/front-elevation-night.jpg" alt="G+3 Front Elevation Glass and PVC" />
+        <div class="body">
+          <span class="tag">G+3 Facade • Glass &amp; PVC</span>
+          <h2>Front Elevation 3D &amp; Renders</h2>
+          <p>Modern G+3 front elevation with glass ventilation windows, WPC-PVC louvers, LED facade lighting, and Day/Night elevation renders.</p>
+          <a class="cta" href="deka-front-elevation-3d/index.html">Launch Elevation 3D →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="apartment-interior-3d/assets/render-living-ceiling-vanity.jpg" alt="Apartment Interior 3D" />
+        <div class="body">
+          <span class="tag">Bespoke Apartment • Color Studio</span>
+          <h2>Apartment Interior 3D</h2>
+          <p>Pure white default architectural interior model with live wall, joinery, furniture, floor, and lighting color controls.</p>
+          <a class="cta" href="apartment-interior-3d/index.html">Launch Apartment 3D →</a>
+        </div>
+      </article>
+
       <article class="card">
         <img src="atelier-lumiere/assets/hero-living.jpg" alt="Atelier Lumière Luxury Living Room" />
         <div class="body">
-          <span class="tag">Website 01 • Editorial Residential Luxury</span>
+          <span class="tag">Portfolio 01 • Residential Luxury</span>
           <h2>Atelier Lumière</h2>
-          <p>Warm travertine &amp; brass editorial aesthetic featuring a Curated Residence Portfolio, Interactive Material Library, 6-Stage Process, Studio Golden Rules, and Scope Estimator.</p>
+          <p>Warm travertine &amp; brass editorial aesthetic with Material Library, 6-Stage Process, and Scope Estimator.</p>
           <a class="cta" href="atelier-lumiere/index.html">Launch Atelier Lumière →</a>
         </div>
       </article>
+
       <article class="card">
         <img src="forma-studio/assets/hero-penthouse.jpg" alt="FORMA Studio Contemporary Penthouse" />
         <div class="body">
-          <span class="tag">Website 02 • Contemporary &amp; Turnkey Architecture</span>
+          <span class="tag">Portfolio 02 • Contemporary Architecture</span>
           <h2>FORMA Studio</h2>
-          <p>Swiss-architectural grid with Light/Dark Studio toggle, Engineering Standards Matrix, Commercial &amp; Biophilic Case Studies, 3-Step Style Finder Quiz, and Turnkey Tiers.</p>
+          <p>Swiss-architectural grid with Light/Dark Studio toggle, Engineering Matrix, and Style Finder Quiz.</p>
           <a class="cta" href="forma-studio/index.html">Launch FORMA Studio →</a>
         </div>
       </article>
