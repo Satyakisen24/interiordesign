@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA Studio — Contemporary Architectural &amp; Turnkey Interior Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">F</span>
+        <span>FORMA STUDIO</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#standards">Design Standards</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#style-finder">Style Finder</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#contact">Start Brief</a></li>
+      </ul>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">◐ Studio Dark</button>
+        <a href="#contact" class="btn btn-accent">Start Project</a>
+        <button class="mobile-btn" id="mobileBtn" aria-label="Open Navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Split Architectural Hero -->
+    <section class="hero-split">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div>
+            <span class="kicker">RIBA • WELL AP • Architectural Interior Practice</span>
+            <h1>Architectural interiors built for <span class="italic-serif">clarity, acoustics,</span> and longevity.</h1>
+            <p>
+              FORMA Studio delivers residential penthouses, creative headquarters, and boutique hospitality interiors—integrating spatial planning, bespoke millwork, biophilic comfort, and turnkey construction under one roof.
+            </p>
+            <div class="hero-btns">
+              <a href="#projects" class="btn btn-accent">View Case Studies</a>
+              <a href="#style-finder" class="btn btn-ghost">Take 3-Step Style Finder</a>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <strong>210+</strong>
+              <span>Residential &amp; commercial spaces built</span>
+            </div>
+            <div>
+              <strong>LEED Gold</strong>
+              <span>Average sustainability benchmark</span>
+            </div>
+            <div>
+              <strong>0.75 NRC</strong>
+              <span>Acoustic comfort engineering target</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-frame">
+            <img id="heroSlideImg" src="assets/hero-penthouse.jpg" alt="Contemporary architectural penthouse living space" />
+            <div class="showcase-caption">
+              <div>
+                <small id="heroSlideTag">RESIDENTIAL PENTHOUSE • 4,100 SQ FT</small>
+                <strong id="heroSlideTitle">Hudson Yards Concrete &amp; Oak Loft</strong>
+              </div>
+              <span style="font-size:0.8rem; opacity:0.8;">2026</span>
+            </div>
+          </div>
+
+          <div class="showcase-switcher" id="heroSwitcher">
+            <button class="slide-pill active" data-slide="0">
+              <small>01 / RESIDENTIAL</small>
+              <span>Hudson Penthouse</span>
+            </button>
+            <button class="slide-pill" data-slide="1">
+              <small>02 / WORKSPACE</small>
+              <span>Alder Creative HQ</span>
+            </button>
+            <button class="slide-pill" data-slide="2">
+              <small>03 / HOSPITALITY</small>
+              <span>Vespera Boutique Lobby</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering & Interior Standards Matrix -->
+    <section class="pad-y standards-section" id="standards">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Best-in-Business Standards</span>
+            <h2>Precision interior engineering across every discipline.</h2>
+          </div>
+          <p>
+            Switch between disciplines to inspect the exact architectural tolerances, ergonomic benchmarks, and wellness specifications we enforce on every build.
+          </p>
+        </div>
+
+        <div class="std-tabs" id="stdTabs">
+          <button class="std-tab active" data-std="living">Living &amp; Ergonomics</button>
+          <button class="std-tab" data-std="kitchen">Kitchen &amp; Bath Specs</button>
+          <button class="std-tab" data-std="commercial">Workspace &amp; Acoustics</button>
+          <button class="std-tab" data-std="wellness">Biophilic &amp; Wellness</button>
+        </div>
+
+        <div class="std-grid" id="stdGrid"></div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="pad-y" id="projects">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Built Portfolio</span>
+            <h2>Architectural interiors across living, work, and hospitality.</h2>
+          </div>
+          <p>
+            Inspect technical specifications, sustainability metrics, and material assemblies for our flagship completed environments.
+          </p>
+        </div>
+
+        <div class="proj-filters" id="projFilters">
+          <button class="proj-filter active" data-cat="all">All Projects</button>
+          <button class="proj-filter" data-cat="residential">Residential</button>
+          <button class="proj-filter" data-cat="commercial">Commercial</button>
+          <button class="proj-filter" data-cat="hospitality">Hospitality</button>
+          <button class="proj-filter" data-cat="biophilic">Biophilic</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="work-card" data-cat="residential">
+            <div class="work-media">
+              <img src="assets/hero-penthouse.jpg" alt="Hudson Yards Concrete and Oak Loft" />
+              <span class="work-tag">Residential</span>
+            </div>
+            <div class="work-content">
+              <div class="work-specs-row">
+                <span>NEW YORK • 4,100 SQ FT</span>
+                <span>28 WEEKS</span>
+              </div>
+              <h3>Hudson Yards Concrete &amp; Oak Loft</h3>
+              <p>Board-formed architectural concrete balanced with warm slatted white oak ceilings, concealed LED coves, and cognac modular leather seating.</p>
+              <div class="work-foot">
+                <span style="font-size:0.8rem; color:var(--ink-muted);">Turnkey Design + Build</span>
+                <button class="spec-trigger" data-work="penthouse">Open Spec Sheet →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="commercial">
+            <div class="work-media">
+              <img src="assets/workspace-studio.jpg" alt="Alder Creative Studio Headquarters" />
+              <span class="work-tag">Commercial</span>
+            </div>
+            <div class="work-content">
+              <div class="work-specs-row">
+                <span>CHICAGO • 8,200 SQ FT</span>
+                <span>20 WEEKS</span>
+              </div>
+              <h3>Alder Creative Studio Headquarters</h3>
+              <p>High-focus design workplace combining acoustic white oak ceiling baffles, smoked glass conference rooms, and custom terrazzo worktables.</p>
+              <div class="work-foot">
+                <span style="font-size:0.8rem; color:var(--ink-muted);">NRC 0.80 Acoustic Build</span>
+                <button class="spec-trigger" data-work="workspace">Open Spec Sheet →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="hospitality">
+            <div class="work-media">
+              <img src="assets/hospitality-lobby.jpg" alt="Vespera Boutique Hotel Lobby" />
+              <span class="work-tag">Hospitality</span>
+            </div>
+            <div class="work-content">
+              <div class="work-specs-row">
+                <span>AUSTIN • 3,600 SQ FT</span>
+                <span>22 WEEKS</span>
+              </div>
+              <h3>The Vespera Boutique Hotel Lobby</h3>
+              <p>A theatrical yet intimate arrival lounge anchored by a monolithic fluted basalt reception desk, travertine lounge islands, and indoor olive groves.</p>
+              <div class="work-foot">
+                <span style="font-size:0.8rem; color:var(--ink-muted);">Hospitality Architecture</span>
+                <button class="spec-trigger" data-work="lobby">Open Spec Sheet →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="residential">
+            <div class="work-media">
+              <img src="assets/modern-kitchen.jpg" alt="Pietra Grey Monolith Kitchen" />
+              <span class="work-tag">Residential</span>
+            </div>
+            <div class="work-content">
+              <div class="work-specs-row">
+                <span>SEATTLE • 620 SQ FT</span>
+                <span>14 WEEKS</span>
+              </div>
+              <h3>Pietra Grey Monolith Kitchen</h3>
+              <p>Architectural culinary volume featuring matte charcoal stained oak joinery, honed Pietra Grey marble, and blackened steel open shelving.</p>
+              <div class="work-foot">
+                <span style="font-size:0.8rem; color:var(--ink-muted);">Bespoke Millwork</span>
+                <button class="spec-trigger" data-work="kitchen">Open Spec Sheet →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="biophilic">
+            <div class="work-media">
+              <img src="assets/biophilic-courtyard.jpg" alt="Atrium Biophilic Courtyard House" />
+              <span class="work-tag">Biophilic</span>
+            </div>
+            <div class="work-content">
+              <div class="work-specs-row">
+                <span>SANTA BARBARA • 2,950 SQ FT</span>
+                <span>24 WEEKS</span>
+              </div>
+              <h3>Courtyard Biophilic Atrium House</h3>
+              <p>Zero-threshold indoor-outdoor pavilion linking natural cleft slate flooring with teak lounge seating and passive cross-ventilated garden views.</p>
+              <div class="work-foot">
+                <span style="font-size:0.8rem; color:var(--ink-muted);">LEED Gold Certified</span>
+                <button class="spec-trigger" data-work="courtyard">Open Spec Sheet →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Step Style Finder -->
+    <section class="pad-y quiz-section" id="style-finder">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Interactive Space Tool</span>
+            <h2>Discover your architectural interior direction.</h2>
+          </div>
+          <p>
+            Select your preferred spatial atmosphere, anchor material, and functional priority to generate a studio-grade interior design brief.
+          </p>
+        </div>
+
+        <div class="quiz-box">
+          <div>
+            <div class="quiz-step">
+              <h4>1. Desired Atmosphere</h4>
+              <div class="quiz-options" data-group="mood">
+                <button class="quiz-opt active" data-val="calm">Calm &amp; Grounded</button>
+                <button class="quiz-opt" data-val="bold">Bold &amp; Sculptural</button>
+                <button class="quiz-opt" data-val="organic">Warm &amp; Organic</button>
+                <button class="quiz-opt" data-val="sleek">Crisp &amp; Minimalist</button>
+              </div>
+            </div>
+
+            <div class="quiz-step">
+              <h4>2. Primary Material Anchor</h4>
+              <div class="quiz-options" data-group="material">
+                <button class="quiz-opt active" data-val="oak">White Oak &amp; Linen</button>
+                <button class="quiz-opt" data-val="concrete">Concrete &amp; Black Steel</button>
+                <button class="quiz-opt" data-val="stone">Travertine &amp; Clay</button>
+                <button class="quiz-opt" data-val="slate">Charcoal Slate &amp; Leather</button>
+              </div>
+            </div>
+
+            <div class="quiz-step" style="margin-bottom:0;">
+              <h4>3. Lifestyle Priority</h4>
+              <div class="quiz-options" data-group="priority">
+                <button class="quiz-opt active" data-val="entertain">Effortless Entertaining</button>
+                <button class="quiz-opt" data-val="focus">Deep Focus &amp; Acoustics</button>
+                <button class="quiz-opt" data-val="nature">Indoor-Outdoor Flow</button>
+                <button class="quiz-opt" data-val="gallery">Curated Art &amp; Lighting</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quizResult">
+            <div>
+              <span class="kicker" style="margin-bottom:0.5rem;">Recommended Direction</span>
+              <h3 id="resTitle" style="font-size:1.85rem; margin-bottom:0.6rem;">Warm Architectural Minimalism</h3>
+              <p id="resDesc" style="font-size:0.94rem; color:var(--ink-secondary);">
+                Clean structural lines softened by rift-cut white oak, textured linen upholstery, and concealed warm-dim architectural coves—ideal for welcoming gatherings.
+              </p>
+            </div>
+
+            <div>
+              <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-muted); margin-bottom:0.45rem;">Curated Color &amp; Material Palette</div>
+              <div class="palette-dots" id="resPalette">
+                <span style="background:#f4f2ed"></span>
+                <span style="background:#d2b895"></span>
+                <span style="background:#8b6d52"></span>
+                <span style="background:#26292e"></span>
+              </div>
+            </div>
+
+            <div class="quiz-meta">
+              <div><strong>Lighting Spec:</strong> <span id="resLight">2700K indirect coves + CRI 95 spots</span></div>
+              <div><strong>Key Pieces:</strong> <span id="resPieces">Low modular linen sofa, travertine plinth, slatted oak ceiling</span></div>
+            </div>
+
+            <a href="#contact" id="applyStyleBtn" class="btn btn-accent">Attach This Brief to Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Packages -->
+    <section class="pad-y" id="packages">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Transparent Engagement</span>
+            <h2>Three structured paths to a finished space.</h2>
+          </div>
+          <p>
+            Whether you need a builder-ready architectural blueprint or complete turnkey execution, every tier has fixed deliverables and clear milestones.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="tier-card">
+            <h3>Spatial Blueprint</h3>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">Ideal for homeowners with an existing contractor seeking architectural layouts and finish schedules.</p>
+            <div class="tier-price">$18 <small>/ sq ft</small></div>
+            <ul class="tier-list">
+              <li>Laser-measured as-built &amp; spatial floorplans</li>
+              <li>3D architectural concept renderings</li>
+              <li>Complete finish, stone &amp; lighting schedule</li>
+              <li>Millwork &amp; cabinetry elevation drawings</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost" style="margin-top:auto;">Select Blueprint</a>
+          </article>
+
+          <article class="tier-card featured">
+            <span class="tier-badge">Most Popular</span>
+            <h3>Full-Service Design</h3>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">End-to-end architectural design, custom furniture sourcing, contractor coordination, and styling.</p>
+            <div class="tier-price">$42 <small>/ sq ft</small></div>
+            <ul class="tier-list">
+              <li>Everything in Spatial Blueprint</li>
+              <li>Full CAD construction &amp; electrical plans</li>
+              <li>Trade-only FF&amp;E procurement &amp; custom pieces</li>
+              <li>Bi-weekly on-site architectural supervision</li>
+              <li>White-glove installation &amp; final styling</li>
+            </ul>
+            <a href="#contact" class="btn btn-accent" style="margin-top:auto;">Select Full-Service</a>
+          </article>
+
+          <article class="tier-card">
+            <h3>Turnkey Design + Build</h3>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">Single-contract architecture, permitting, general contracting, and custom fabrication under one team.</p>
+            <div class="tier-price">Custom <small>Fixed Bid</small></div>
+            <ul class="tier-list">
+              <li>Dedicated principal architect + site PM</li>
+              <li>Guaranteed maximum price &amp; timeline lock</li>
+              <li>LEED / WELL acoustic &amp; lighting commissioning</li>
+              <li>2-year structural &amp; millwork craftsmanship warranty</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost" style="margin-top:auto;">Request Turnkey Bid</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Project Brief Form -->
+    <section class="pad-y" id="contact" style="border-top: 1px solid var(--border);">
+      <div class="container contact-layout">
+        <div class="quote-stack">
+          <div>
+            <span class="kicker">Client Endorsements</span>
+            <h2 style="font-size:2.3rem; margin-bottom:1.25rem;">Trusted by discerning homeowners &amp; founders.</h2>
+          </div>
+
+          <div class="quote-card">
+            <blockquote>“FORMA re-engineered our penthouse sightlines and acoustics so well that downtown traffic vanishes the moment you step inside.”</blockquote>
+            <cite>— Marcus &amp; Claire Sterling, Hudson Yards Penthouse (4,100 sq ft)</cite>
+          </div>
+
+          <div class="quote-card">
+            <blockquote>“Their turnkey commercial studio build finished 10 days ahead of schedule and completely transformed how our creative team collaborates.”</blockquote>
+            <cite>— Devon Patel, CEO at Alder Design Group (8,200 sq ft)</cite>
+          </div>
+        </div>
+
+        <form class="brief-form" id="briefForm">
+          <span class="kicker">Project Brief</span>
+          <h3 style="font-size:1.85rem;">Commission a Feasibility Review</h3>
+          <p style="font-size:0.9rem; color:var(--ink-secondary);">Receive a tailored timeline, preliminary architectural notes, and fee proposal within 48 hours.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Your Name</label>
+              <input id="fName" type="text" placeholder="Jordan Blake" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">Work or Personal Email</label>
+              <input id="fEmail" type="email" placeholder="jordan@company.com" required />
+            </div>
+            <div class="field">
+              <label for="fSector">Project Sector</label>
+              <select id="fSector">
+                <option>Private Residence / Penthouse</option>
+                <option>Commercial Office / Studio</option>
+                <option>Boutique Hospitality / Retail</option>
+                <option>Ground-Up Custom Home</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTimeline">Target Start Window</label>
+              <select id="fTimeline">
+                <option>Immediate (Next 30 Days)</option>
+                <option>1 – 3 Months</option>
+                <option>3 – 6 Months</option>
+                <option>Planning for Next Year</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fBrief">Space Scope, Location &amp; Direction</label>
+              <textarea id="fBrief" rows="4" placeholder="Share square footage, city, and goals..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-accent" style="width:100%; margin-top:1.25rem;">Submit Architectural Brief</button>
+          <div class="brief-confirm" id="briefConfirm"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="logo" style="margin-bottom:0.75rem;">
+            <span class="logo-mark">F</span>
+            <span>FORMA STUDIO</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--ink-secondary); max-width:34ch;">
+            Contemporary interior architecture, acoustic workspace engineering, and turnkey residential builds across New York, Chicago, and Seattle.
+          </p>
+        </div>
+        <div>
+          <h4>Practice</h4>
+          <ul>
+            <li><a href="#standards">Design Standards</a></li>
+            <li><a href="#projects">Completed Builds</a></li>
+            <li><a href="#style-finder">Style Finder</a></li>
+            <li><a href="#packages">Service Tiers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Capabilities</h4>
+          <ul>
+            <li>Spatial Reconfiguration</li>
+            <li>Bespoke Architectural Millwork</li>
+            <li>Acoustic &amp; Lighting Design</li>
+            <li>Turnkey Design + Build</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Offices</h4>
+          <ul>
+            <li>285 Hudson St, New York</li>
+            <li>640 W Fulton, Chicago</li>
+            <li>hello@formastudio.arch</li>
+            <li>+1 (312) 555-0148</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2026 FORMA Architectural Interiors LLC.</span>
+        <span>LEED AP • WELL AP • AIA Allied Member</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Spec Sheet Modal -->
+  <div class="spec-modal" id="specModal" aria-hidden="true">
+    <div class="spec-dialog" role="dialog" aria-modal="true" aria-labelledby="specTitle">
+      <button class="spec-close" id="specClose" aria-label="Close Spec Sheet">✕</button>
+      <img id="specImg" src="" alt="" />
+      <div class="spec-body">
+        <span class="kicker" id="specCat">Specification Sheet</span>
+        <h2 id="specTitle" style="font-size:2rem;">Project Title</h2>
+        <div class="spec-table" id="specTable"></div>
+        <p id="specSummary" style="color:var(--ink-secondary); margin-bottom:1.1rem;"></p>
+        <h4 style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:0.5rem;">Technical &amp; Material Breakdown</h4>
+        <ul id="specBullets" style="padding-left:1.2rem; display:grid; gap:0.4rem; color:var(--ink-secondary); font-size:0.92rem;"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

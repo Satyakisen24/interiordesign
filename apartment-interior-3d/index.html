@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Apartment Interior Model — Color &amp; Lighting Customizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div>
+          <strong>Interactive 3D Apartment Interior Model</strong>
+          <span>Neutral White Default · Choose Wall, Furniture, Joinery &amp; Lighting Colors</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#photo-gallery" class="btn btn-outline">Site &amp; Concept Photos (11)</a>
+        <button class="btn btn-gold" id="btnToggleCeiling">Toggle Cove Ceilings</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="studio-section">
+      <div class="container studio-layout">
+        <!-- Interactive 3D Viewport -->
+        <div class="viewer-panel">
+          <div class="viewer-bar">
+            <div class="pill-group" id="cameraAngleTabs">
+              <button class="v-btn active" data-viewangle="iso">Isometric 3D</button>
+              <button class="v-btn" data-viewangle="livingiso">Living &amp; Partition</button>
+              <button class="v-btn" data-viewangle="top">Top Plan</button>
+              <button class="v-btn" data-viewangle="side">Side Elevation</button>
+            </div>
+
+            <div class="pill-group" id="wallModeTabs">
+              <button class="v-btn active" data-wallmode="cutaway">Cutaway Walls</button>
+              <button class="v-btn" data-wallmode="ceilings">With Cove Ceilings</button>
+              <button class="v-btn" data-wallmode="full">Full Walls (9ft)</button>
+              <button class="v-btn" data-wallmode="plan">Low Plan</button>
+            </div>
+
+            <div class="pill-group">
+              <button class="v-btn active" id="btnLabels">🏷 Labels</button>
+              <button class="v-btn" id="btnOrbit">↻ Orbit</button>
+              <button class="v-btn" id="btnZoomIn">＋</button>
+              <button class="v-btn" id="btnZoomOut">－</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="apartmentCanvas"></canvas>
+            <div class="stage-badge">Drag to Orbit 360° • Scroll to Zoom • Pick Wall, Furniture &amp; Lighting Colors on Right</div>
+          </div>
+
+          <div class="room-fly-bar" id="roomFlyBar">
+            <span style="font-size:0.72rem; opacity:0.75; margin-right:0.2rem;">Jump to Space:</span>
+            <button class="v-btn active" data-focus="all">Full Apartment</button>
+            <button class="v-btn" data-focus="living">Living + Moulding Wall</button>
+            <button class="v-btn" data-focus="partition">Fluted Partition</button>
+            <button class="v-btn" data-focus="dining">Dining &amp; Vanity</button>
+            <button class="v-btn" data-focus="balcony">Balcony</button>
+            <button class="v-btn" data-focus="kitchen">Modular Kitchen</button>
+            <button class="v-btn" data-focus="bed1">Bedroom 1</button>
+            <button class="v-btn" data-focus="bed2">Bedroom 2</button>
+            <button class="v-btn" data-focus="foyer">Entry &amp; Corridor</button>
+          </div>
+        </div>
+
+        <!-- Color Options Sidebar -->
+        <aside class="side-panel">
+          <div class="side-card">
+            <div class="reset-row">
+              <h2 id="activeRoomTitle" style="margin-bottom:0;">3D Color Studio</h2>
+              <button class="btn-reset" id="btnResetWhite">↺ Reset Pure White</button>
+            </div>
+            <p id="activeRoomDesc" style="font-size:0.82rem; color:var(--ink-soft);">
+              Starts in clean Pure Architectural White. Choose any preset swatch or custom color below for your <strong>Walls</strong>, <strong>Furniture</strong>, <strong>Cabinets/Wood</strong>, <strong>Flooring</strong>, and <strong>Lighting</strong>.
+            </p>
+
+            <div class="ctrl-row">
+              <label>1 · Wall Color (Swatches + Custom Picker)</label>
+              <div class="swatch-grid" data-kind="wall">
+                <button class="chip active" data-val="purewhite"><span class="dot" style="background:#f3f3f1"></span>Pure White</button>
+                <button class="chip" data-val="alabaster"><span class="dot" style="background:#efece6"></span>Alabaster</button>
+                <button class="chip" data-val="greige"><span class="dot" style="background:#b5a798"></span>Greige</button>
+                <button class="chip" data-val="sage"><span class="dot" style="background:#8fa996"></span>Sage Mint</button>
+                <button class="chip" data-val="blush"><span class="dot" style="background:#cfa193"></span>Blush Rose</button>
+                <button class="chip" data-val="teal"><span class="dot" style="background:#3d6b73"></span>Teal</button>
+                <button class="chip" data-val="terracotta"><span class="dot" style="background:#c57d62"></span>Terracotta</button>
+                <button class="chip" data-val="charcoal"><span class="dot" style="background:#464b53"></span>Charcoal</button>
+                <label class="color-pick-pill" title="Pick any custom wall color">
+                  <input type="color" id="pickWall" value="#d8cfc4" /> Custom
+                </label>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <label>2 · Furniture Color (Sofa, Beds, Chairs &amp; Rug)</label>
+              <div class="swatch-grid" data-kind="furniture">
+                <button class="chip active" data-val="linenwhite"><span class="dot" style="background:#ededeb"></span>Off-White</button>
+                <button class="chip" data-val="cream"><span class="dot" style="background:#ebe3d5"></span>Cream</button>
+                <button class="chip" data-val="taupe"><span class="dot" style="background:#bfb3a4"></span>Warm Taupe</button>
+                <button class="chip" data-val="sagef"><span class="dot" style="background:#a5b5a8"></span>Sage</button>
+                <button class="chip" data-val="blushf"><span class="dot" style="background:#cfa89e"></span>Blush</button>
+                <button class="chip" data-val="slatef"><span class="dot" style="background:#545b64"></span>Slate</button>
+                <label class="color-pick-pill" title="Pick any custom furniture color">
+                  <input type="color" id="pickFurniture" value="#c9bfb2" /> Custom
+                </label>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <label>3 · Wood, Partition &amp; Kitchen Cabinets</label>
+              <div class="swatch-grid" data-kind="joinery">
+                <button class="chip active" data-val="mattewhite"><span class="dot" style="background:#e5e5e2"></span>Matte White</button>
+                <button class="chip" data-val="oak"><span class="dot" style="background:#c7a378"></span>Oak</button>
+                <button class="chip" data-val="teak"><span class="dot" style="background:#a76938"></span>Teak</button>
+                <button class="chip" data-val="walnut"><span class="dot" style="background:#744427"></span>Walnut</button>
+                <button class="chip" data-val="champagne"><span class="dot" style="background:#cfc0ae"></span>Champagne</button>
+                <button class="chip" data-val="espresso"><span class="dot" style="background:#46342a"></span>Espresso</button>
+                <label class="color-pick-pill" title="Pick any custom wood/cabinet color">
+                  <input type="color" id="pickJoinery" value="#8a5a36" /> Custom
+                </label>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <label>4 · Flooring Finish</label>
+              <div class="swatch-grid" data-kind="floor">
+                <button class="chip active" data-val="lightstone">Pale Stone</button>
+                <button class="chip" data-val="marble">Cream Marble</button>
+                <button class="chip" data-val="oakf">Warm Oak</button>
+                <button class="chip" data-val="terrazzo">Terrazzo</button>
+                <button class="chip" data-val="concrete">Concrete</button>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <label>5 · Lighting Color &amp; Cove Glow (Swatches + Custom)</label>
+              <div class="swatch-grid" data-kind="light">
+                <button class="chip active" data-val="daylight"><span class="dot" style="background:#ffffff"></span>Daylight</button>
+                <button class="chip" data-val="warm"><span class="dot" style="background:#ffcf82"></span>2700K Warm</button>
+                <button class="chip" data-val="amber"><span class="dot" style="background:#ffb85c"></span>Golden Amber</button>
+                <button class="chip" data-val="coolblue"><span class="dot" style="background:#9cd0ff"></span>Cool Ice</button>
+                <button class="chip" data-val="sunset"><span class="dot" style="background:#ff9e75"></span>Sunset Peach</button>
+                <button class="chip" data-val="evening"><span class="dot" style="background:#ffb35e"></span>Evening Dim</button>
+                <label class="color-pick-pill" title="Pick any custom LED/lighting color">
+                  <input type="color" id="pickLight" value="#ffd28a" /> Custom
+                </label>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="gallery-sec" id="photo-gallery">
+      <div class="container">
+        <div class="sec-head">
+          <span>Source Reference Archive (11 Uploaded Photos)</span>
+          <h2>Site Progress &amp; Concept Reference Photos</h2>
+          <p>Every wall, false-ceiling profile, partition shelf, vanity corner, and kitchen cabinet in the 3D model above was mapped from your 11 uploaded images.</p>
+        </div>
+
+        <div class="photo-grid">
+          <article class="photo-card">
+            <img src="assets/render-living-ceiling-vanity.jpg" alt="Finished Living Ceiling and Vanity Render" />
+            <div class="p-body"><span class="p-tag">Reference · Hall</span><h3>Cove Ceiling &amp; Vanity</h3><p>Rounded-rect cove ceiling, fluted divider, balcony, and corner vanity.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/render-living-moulding-partition.jpg" alt="Finished Living Wall Moulding Render" />
+            <div class="p-body"><span class="p-tag">Reference · Living</span><h3>3-Panel Moulding Wall</h3><p>Three-panel raised moulding feature wall and shelf divider.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/render-kitchen-champagne.jpg" alt="Finished Modular Kitchen" />
+            <div class="p-body"><span class="p-tag">Reference · Kitchen</span><h3>L-Shaped Kitchen</h3><p>Upper, base &amp; loft cabinetry with hob, chimney hood, and sink.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/site-living-ceiling-partition.jpg" alt="Site Photo Living Ceiling and Partition" />
+            <div class="p-body"><span class="p-tag">Site Photo · Hall</span><h3>Living Cove &amp; Partition</h3><p>Gypsum rounded-rect drop island and plywood partition carcass.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/site-bedroom1-rose.jpg" alt="Site Photo Bedroom 1" />
+            <div class="p-body"><span class="p-tag">Site Photo · Bedroom 1</span><h3>Bedroom 1 Layout</h3><p>Window with horizontal safety grille, upper beam, and doorway.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/site-bedroom2-mint-ceiling.jpg" alt="Site Photo Bedroom 2 Ceiling" />
+            <div class="p-body"><span class="p-tag">Site Photo · Bedroom 2</span><h3>Bedroom 2 &amp; Ceiling</h3><p>Feature wall, window bay, and geometric profile-light ceiling grooves.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/site-kitchen-l-counter.jpg" alt="Site Photo Kitchen Counter" />
+            <div class="p-body"><span class="p-tag">Site Photo · Kitchen</span><h3>Counter &amp; Cabinets</h3><p>L-shaped counter, sink corner, window, and overhead loft carpentry.</p></div>
+          </article>
+          <article class="photo-card">
+            <img src="assets/site-wardrobe-loft.jpg" alt="Site Photo Wardrobe and Loft" />
+            <div class="p-body"><span class="p-tag">Site Photo · Joinery</span><h3>Wardrobe &amp; Over-Door Loft</h3><p>Full-height wardrobe and overhead loft storage wrapping the door.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="apartment-3d-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

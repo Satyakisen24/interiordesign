@@ -1,0 +1,7 @@
+# Exclude oversized archive and video binaries (GitHub 100 MB / 50 MB limits)
+*.zip
+*.mp4
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

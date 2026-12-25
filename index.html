@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interior Design Websites — Portfolio Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #141210;
+      color: #f6f2eb;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.25rem;
+    }
+    .wrap { width: min(1140px, 100%); }
+    .header { text-align: center; margin-bottom: 2.75rem; }
+    .header small {
+      display: inline-block;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: #d6b27c;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .header p { color: rgba(246, 242, 235, 0.72); max-width: 56ch; margin-inline: auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: #1e1b18;
+      border: 1px solid rgba(246, 242, 235, 0.14);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover { transform: translateY(-6px); border-color: #d6b27c; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .body { padding: 1.75rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; }
+    .tag { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #d6b27c; }
+    h2 { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 500; }
+    .body p { font-size: 0.92rem; color: rgba(246, 242, 235, 0.76); line-height: 1.6; }
+    .cta {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      background: #f6f2eb;
+      color: #141210;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.25s ease;
+    }
+    .cta:hover { background: #d6b27c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <small>Dual Interior Architecture Showcase</small>
+      <h1>Two Distinct Interior Design Websites</h1>
+      <p>Select either studio website below to explore bespoke interior architecture, material libraries, room engineering standards, and interactive planning tools.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="atelier-lumiere/assets/hero-living.jpg" alt="Atelier Lumière Luxury Living Room" />
+        <div class="body">
+          <span class="tag">Website 01 • Editorial Residential Luxury</span>
+          <h2>Atelier Lumière</h2>
+          <p>Warm travertine &amp; brass editorial aesthetic featuring a Curated Residence Portfolio, Interactive Material Library, 6-Stage Process, Studio Golden Rules, and Scope Estimator.</p>
+          <a class="cta" href="atelier-lumiere/index.html">Launch Atelier Lumière →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="forma-studio/assets/hero-penthouse.jpg" alt="FORMA Studio Contemporary Penthouse" />
+        <div class="body">
+          <span class="tag">Website 02 • Contemporary &amp; Turnkey Architecture</span>
+          <h2>FORMA Studio</h2>
+          <p>Swiss-architectural grid with Light/Dark Studio toggle, Engineering Standards Matrix, Commercial &amp; Biophilic Case Studies, 3-Step Style Finder Quiz, and Turnkey Tiers.</p>
+          <a class="cta" href="forma-studio/index.html">Launch FORMA Studio →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

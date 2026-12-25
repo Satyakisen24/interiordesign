@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2 (2BHK) Interactive 3D Floorplan Model — Dream Home Interior Kolkata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="assets/brand-emblem.jpg" alt="Dream Home Interior" />
+        <div>
+          <strong>Dream Home Interior — Unit 2 (3D)</strong>
+          <span>Exact Floorplan Model • Kolkata</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#room-breakdown" class="btn btn-outline">Room Dimensions</a>
+        <a href="tel:+919748090966" class="btn btn-outline">Call +91 97480 90966</a>
+        <a href="https://wa.me/919748090966?text=Hello%20Dream%20Home%20Interior%2C%20I%20reviewed%20the%20Unit%202%203D%20Floorplan%20Model." target="_blank" rel="noopener" class="btn btn-gold">Approve / WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="studio-section">
+      <div class="container studio-layout">
+        <!-- 3D Model Viewport -->
+        <div class="viewer-panel">
+          <div class="viewer-bar">
+            <div class="pill-group" id="cameraAngleTabs">
+              <button class="v-btn active" data-viewangle="iso">Isometric 3D</button>
+              <button class="v-btn" data-viewangle="top">Top View (Plan)</button>
+              <button class="v-btn" data-viewangle="side">Side View</button>
+            </div>
+
+            <div class="pill-group" id="wallModeTabs">
+              <button class="v-btn active" data-wallmode="cutaway">Cutaway Walls</button>
+              <button class="v-btn" data-wallmode="full">Full Walls (9ft)</button>
+              <button class="v-btn" data-wallmode="plan">Low Plan</button>
+            </div>
+
+            <div class="pill-group">
+              <button class="v-btn active" id="btnLabels">🏷 Labels</button>
+              <button class="v-btn active" id="btnLifts">▣ Lift</button>
+              <button class="v-btn" id="btnOrbit">↻ Orbit</button>
+              <button class="v-btn" id="btnZoomIn">＋</button>
+              <button class="v-btn" id="btnZoomOut">－</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="unit2Canvas"></canvas>
+            <div class="stage-badge">Drag to Rotate • Scroll to Zoom • Click Top View / Room Labels</div>
+          </div>
+
+          <div class="room-fly-bar" id="roomFlyBar">
+            <span style="font-size:0.74rem; opacity:0.75; margin-right:0.25rem;">Jump to Room:</span>
+            <button class="v-btn active" data-focus="all">Full Unit 2</button>
+            <button class="v-btn" data-focus="top">Top 2D View</button>
+            <button class="v-btn" data-focus="bed1">Bed Room 1 (10'×10')</button>
+            <button class="v-btn" data-focus="balcony">Balcony (3'11")</button>
+            <button class="v-btn" data-focus="bed2">Bed Room 2 (10'×12')</button>
+            <button class="v-btn" data-focus="kitchen">Kitchen (10'×4'11")</button>
+            <button class="v-btn" data-focus="living">Living/Dining (9'×18'3")</button>
+            <button class="v-btn" data-focus="toilets">2 Toilets</button>
+          </div>
+        </div>
+
+        <!-- Reference Plan + Material Customizer -->
+        <aside class="side-panel">
+          <div class="side-card">
+            <h2 id="activeRoomTitle">Unit 2 — Complete 2BHK Layout</h2>
+            <p id="activeRoomDesc" style="font-size:0.84rem; color:var(--ink-soft);">
+              True-to-scale 3D layout matching your plan: 10'×10' &amp; 10'×12' bedrooms, 3'11" balcony, 9'0"×18'3" living/dining, 10'0"×4'11" kitchen (left), lift core, and 10'×4'1" + 4'1"×8'10" toilets (right).
+            </p>
+
+            <div class="panel-tabs" role="tablist">
+              <button class="ptab active" data-ptab="palettes">🎨 Color Palettes</button>
+              <button class="ptab" data-ptab="furniture">🛋 Furniture List</button>
+            </div>
+
+            <div class="tab-pane active" data-pane="palettes">
+              <div class="ctrl-row">
+                <div class="ctrl-head">
+                  <label>Wall Paint Color</label>
+                  <span class="custom-pick-wrap">
+                    <span id="u2WallHex">#F2EBE0</span>
+                    <input type="color" id="u2PickWall" value="#f2ebe0" title="Custom wall color" />
+                  </span>
+                </div>
+                <div class="swatch-grid" data-kind="wall">
+                  <button class="chip active" data-val="ivory"><span class="dot" style="background:#f2ebe0"></span>Ivory</button>
+                  <button class="chip" data-val="sage"><span class="dot" style="background:#d7dfd3"></span>Sage</button>
+                  <button class="chip" data-val="clay"><span class="dot" style="background:#e0c8ba"></span>Clay</button>
+                  <button class="chip" data-val="slate"><span class="dot" style="background:#4a515b"></span>Slate</button>
+                  <button class="chip" data-val="sky"><span class="dot" style="background:#d5e2ea"></span>Mist Blue</button>
+                  <button class="chip" data-val="butter"><span class="dot" style="background:#efe3c6"></span>Butter</button>
+                </div>
+              </div>
+
+              <div class="ctrl-row">
+                <div class="ctrl-head">
+                  <label>Floor Color &amp; Finish</label>
+                  <span class="custom-pick-wrap">
+                    <span id="u2FloorHex">#C69C72</span>
+                    <input type="color" id="u2PickFloor" value="#c69c72" title="Custom floor color" />
+                  </span>
+                </div>
+                <div class="swatch-grid" data-kind="floor">
+                  <button class="chip active" data-val="oak"><span class="dot" style="background:#c69c72"></span>Oak</button>
+                  <button class="chip" data-val="marble"><span class="dot" style="background:#ebe5dc"></span>Marble</button>
+                  <button class="chip" data-val="terrazzo"><span class="dot" style="background:#d7d1c7"></span>Terrazzo</button>
+                  <button class="chip" data-val="walnutFloor"><span class="dot" style="background:#6e4b33"></span>Walnut</button>
+                  <button class="chip" data-val="slateTile"><span class="dot" style="background:#565d66"></span>Slate</button>
+                </div>
+              </div>
+
+              <div class="ctrl-row">
+                <div class="ctrl-head">
+                  <label>Lighting Tone &amp; Brightness</label>
+                  <span class="custom-pick-wrap">
+                    <span id="u2LightHex">#FFE3BC</span>
+                    <input type="color" id="u2PickLight" value="#ffe3bc" title="Custom lighting color" />
+                  </span>
+                </div>
+                <div class="swatch-grid" data-kind="light">
+                  <button class="chip active" data-val="warm"><span class="dot" style="background:#ffe3bc"></span>Warm</button>
+                  <button class="chip" data-val="daylight"><span class="dot" style="background:#f5f9ff"></span>Daylight</button>
+                  <button class="chip" data-val="evening"><span class="dot" style="background:#f2b872"></span>Evening</button>
+                  <button class="chip" data-val="coolBlue"><span class="dot" style="background:#c8e1ff"></span>Cool</button>
+                </div>
+                <input type="range" id="u2LightRange" class="range-ctrl" min="25" max="95" value="60" title="Light brightness" />
+              </div>
+
+              <div class="ctrl-row">
+                <div class="ctrl-head">
+                  <label>Wardrobe &amp; Kitchen Wood</label>
+                  <span class="custom-pick-wrap">
+                    <span id="u2WoodHex">#A96D3B</span>
+                    <input type="color" id="u2PickWood" value="#a96d3b" title="Custom wood finish" />
+                  </span>
+                </div>
+                <div class="swatch-grid" data-kind="wood">
+                  <button class="chip active" data-val="teak"><span class="dot" style="background:#a96d3b"></span>Teak</button>
+                  <button class="chip" data-val="walnut"><span class="dot" style="background:#684630"></span>Walnut</button>
+                  <button class="chip" data-val="oak"><span class="dot" style="background:#d2b38c"></span>Oak</button>
+                  <button class="chip" data-val="charcoal"><span class="dot" style="background:#373b42"></span>Ash</button>
+                  <button class="chip" data-val="lacquerWhite"><span class="dot" style="background:#edeae4"></span>Lacquer</button>
+                </div>
+              </div>
+
+              <div class="ctrl-row">
+                <div class="ctrl-head">
+                  <label>Upholstery &amp; Sofa Fabric</label>
+                  <span class="custom-pick-wrap">
+                    <span id="u2FabricHex">#EFE8DC</span>
+                    <input type="color" id="u2PickFabric" value="#efe8dc" title="Custom fabric color" />
+                  </span>
+                </div>
+                <div class="swatch-grid" data-kind="fabric">
+                  <button class="chip active" data-val="linen"><span class="dot" style="background:#efe8dc"></span>Linen</button>
+                  <button class="chip" data-val="sage"><span class="dot" style="background:#6e8372"></span>Olive</button>
+                  <button class="chip" data-val="terracotta"><span class="dot" style="background:#a85b46"></span>Rust</button>
+                  <button class="chip" data-val="navy"><span class="dot" style="background:#2d3d52"></span>Navy</button>
+                  <button class="chip" data-val="mustard"><span class="dot" style="background:#c48e3b"></span>Ochre</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" data-pane="furniture">
+              <div class="furn-actions">
+                <span id="u2FurnCount" style="font-size:0.74rem; color:var(--ink-soft); font-weight:700;">12 / 12 items active</span>
+                <div class="furn-btn-row">
+                  <button class="mini-btn" id="u2AllFurn">Select All</button>
+                  <button class="mini-btn" id="u2ClearFurn">Empty Shell</button>
+                </div>
+              </div>
+              <div class="furniture-list" id="u2FurnList">
+                <label class="furn-item"><input type="checkbox" data-furn="sofa" checked /> 3-Seater Sofa</label>
+                <label class="furn-item"><input type="checkbox" data-furn="coffeeTable" checked /> Coffee Table</label>
+                <label class="furn-item"><input type="checkbox" data-furn="tv" checked /> TV Console</label>
+                <label class="furn-item"><input type="checkbox" data-furn="dining" checked /> 4-Seat Dining</label>
+                <label class="furn-item"><input type="checkbox" data-furn="rug" checked /> Lounge Rug</label>
+                <label class="furn-item"><input type="checkbox" data-furn="kitchen" checked /> Kitchen Modular</label>
+                <label class="furn-item"><input type="checkbox" data-furn="bed1" checked /> Bed 1 (Queen)</label>
+                <label class="furn-item"><input type="checkbox" data-furn="bed2" checked /> Bed 2 (King)</label>
+                <label class="furn-item"><input type="checkbox" data-furn="wardrobes" checked /> Wardrobes</label>
+                <label class="furn-item"><input type="checkbox" data-furn="study" checked /> Vanity / Study</label>
+                <label class="furn-item"><input type="checkbox" data-furn="baths" checked /> Toilet Fixtures</label>
+                <label class="furn-item"><input type="checkbox" data-furn="balcony" checked /> Balcony Chairs</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h3>Original 2D Floorplan Reference</h3>
+            <p style="font-size:0.78rem; color:var(--ink-soft);">Compare exact door swings, kitchen/lift wing, and right-side toilets against the 3D model.</p>
+            <div class="plan-thumb">
+              <img src="assets/floorplan-unit2.jpg" alt="Original Unit 2 2D Floorplan" />
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Room-by-Room Interior Planning Details -->
+    <section class="rooms-section" id="room-breakdown">
+      <div class="container">
+        <h2 class="sec-title">Room-by-Room Space Planning (Unit 2)</h2>
+        <p style="color:var(--ink-soft); max-width:60ch; font-size:0.95rem;">
+          Tailored to your revised layout so doors open cleanly, kitchen prep stays spacious, and living/dining separates naturally into dining + lounge zones.
+        </p>
+
+        <div class="room-cards-grid">
+          <article class="room-spec-card">
+            <span class="room-dim">10'0" × 10'0" • Top-Left</span>
+            <h3>Bed Room 1 (West)</h3>
+            <p>Queen bed along west wall, twin north windows unobstructed, 5'8" sliding wardrobe along east wall, and direct entry from Living/Dining.</p>
+            <button class="focus-link" data-jump="bed1">Inspect in 3D →</button>
+          </article>
+
+          <article class="room-spec-card">
+            <span class="room-dim">10'0" × 12'0" • Top-Right</span>
+            <h3>Bed Room 2 (Master East)</h3>
+            <p>King bed on east wall, 6' sliding wardrobe along west wall, vanity console on south-east, and attached 10'0"×4'1" Toilet 1.</p>
+            <button class="focus-link" data-jump="bed2">Inspect in 3D →</button>
+          </article>
+
+          <article class="room-spec-card">
+            <span class="room-dim">9'0" × 18'3" • Center Axis</span>
+            <h3>Living &amp; Dining Hall</h3>
+            <p>4-seater dining table near the kitchen &amp; balcony in the upper zone, plus a 3-seater sofa, coffee table, and TV console in the lower lounge.</p>
+            <button class="focus-link" data-jump="living">Inspect in 3D →</button>
+          </article>
+
+          <article class="room-spec-card">
+            <span class="room-dim">10'0" × 4'11" • Middle-Left</span>
+            <h3>Modular Kitchen</h3>
+            <p>L-counter modular layout in BWP 710 marine ply along south &amp; west window walls with chimney hood, hob, and wide living-room access.</p>
+            <button class="focus-link" data-jump="kitchen">Inspect in 3D →</button>
+          </article>
+
+          <article class="room-spec-card">
+            <span class="room-dim">9'0" × 3'11" • Top-Center</span>
+            <h3>North Balcony</h3>
+            <p>Full-width sliding glass door access from living/dining, weatherproof deck tiles, glass balustrade, bistro chairs, and corner planters.</p>
+            <button class="focus-link" data-jump="balcony">Inspect in 3D →</button>
+          </article>
+
+          <article class="room-spec-card">
+            <span class="room-dim">10'0"×4'1" &amp; 4'1"×8'10"</span>
+            <h3>2 East-Side Toilets</h3>
+            <p>Wide 10'0"×4'1" attached bath under Bed Room 2 plus 4'1"×8'10" common bath opening from Living/Dining near Entry Door 2.</p>
+            <button class="focus-link" data-jump="toilets">Inspect in 3D →</button>
+          </article>
+
+          <article class="room-spec-card">
+            <span class="room-dim">Entry "2" &amp; Left Lift Core</span>
+            <h3>Entrance &amp; Lift Core</h3>
+            <p>Main entrance Door 2 opens directly into the 9'0"×18'3" living/dining axis, with the building lift shaft tucked cleanly on the bottom-left.</p>
+            <button class="focus-link" data-jump="all">View Full Plan →</button>
+          </article>
+
+          <article class="room-spec-card" style="background:var(--dark); color:#f8f3ea;">
+            <span class="room-dim" style="color:var(--gold-light);">Dream Home Interior</span>
+            <h3>Est. Turnkey Package</h3>
+            <p style="color:rgba(248,243,234,0.78);">Complete 2BHK execution (Modular Kitchen, 2 Wardrobes, TV Unit, False Ceiling + Lights, Painting): <strong>₹5.8L – ₹8.5L</strong> (45–55 days).</p>
+            <a class="focus-link" style="color:var(--gold-light);" href="mailto:dhomekolkata@gmail.com?subject=Unit%202%203D%20Floorplan%20Inquiry">Email dhomekolkata@gmail.com →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-strip">
+    <div class="container footer-flex">
+      <div>
+        <strong>Dream Home Interior — Kolkata</strong> · Sir Ramesh Mitra Road, Kolkata - 132 · Reg. No. 0917P191226586220
+      </div>
+      <div>
+        Sandipan Samadder: <a href="tel:+919748090966">+91 97480 90966</a> · Munmun Das: <a href="tel:+919163050118">+91 91630 50118</a> · Sneha Shaw: <a href="tel:+919835523843">+91 98355 23843</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="unit2-3d-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
