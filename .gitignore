@@ -1,7 +1,14 @@
-# Exclude oversized archive and video binaries (GitHub 100 MB / 50 MB limits)
+# Keep GitHub focused on the standalone Dream-Home-Interior-3D.html website
+apartment-interior-3d/
+atelier-lumiere/
+client-package/
+deka-1to3-floor-3d/
+deka-front-elevation-3d/
+dream-home-interior/
+forma-studio/
+unit2-floorplan-3d/
+portfolio-launcher.html
 *.zip
 *.mp4
-
-# OS / editor artifacts
 .DS_Store
 Thumbs.db
