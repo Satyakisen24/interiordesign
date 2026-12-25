@@ -9,19 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --bg: #faf6ef;
-  --bg-warm: #f2eadf;
-  --surface: #ffffff;
-  --dark: #1b1714;
-  --dark-2: #27211c;
-  --ink: #221c18;
-  --ink-soft: #5f5449;
-  --gold: #b48341;
-  --gold-light: #d7ad6b;
-  --gold-dark: #8c6128;
-  --border: rgba(180, 131, 65, 0.24);
-  --border-dark: rgba(34, 28, 24, 0.12);
-  --shadow-3d: 0 24px 55px rgba(27, 23, 20, 0.12), 0 4px 12px rgba(180, 131, 65, 0.08);
+  --bg: #0f261c;
+  --bg-warm: #163327;
+  --surface: #1b3d2f;
+  --dark: #091811;
+  --dark-2: #12291f;
+  --ink: #f7f0e4;
+  --ink-soft: #cad9cf;
+  --heading: #fff5e1;
+  --gold: #c92a3d;
+  --gold-light: #f0c975;
+  --gold-dark: #f0c975;
+  --border: rgba(240, 201, 117, 0.28);
+  --border-dark: rgba(255, 245, 225, 0.16);
+  --shadow-3d: 0 24px 55px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(240, 201, 117, 0.12);
   --radius: 16px;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -134,7 +135,7 @@ h3 {
   border-radius: 10px;
   object-fit: cover;
   border: 1px solid var(--border);
-  background: #faf6ef;
+  background: var(--surface);
 }
 
 .brand-text strong {
@@ -4703,8 +4704,8 @@ if (btnCloseToast && regSuccessToast) {
 }
 
 // Website Multi-Color Template Switcher + Temporary Christmas Theme Toggle
-const XMAS_STORAGE_KEY = "dhXmasTheme_v1";
-const WEB_THEME_KEY = "dhWebTemplateTheme_v1";
+const XMAS_STORAGE_KEY = "dhXmasTheme_v2";
+const WEB_THEME_KEY = "dhWebTemplateTheme_v2";
 const btnXmasToggle = document.getElementById("btnXmasToggle");
 const xmasSnowCanvas = document.getElementById("xmasSnowCanvas");
 let xmasEnabled = true;
@@ -4735,15 +4736,12 @@ function applyWebTemplateTheme(themeName) {
 }
 
 function applyChristmasTheme(enabled) {
-  applyWebTemplateTheme(enabled ? "xmas" : "classic");
+  applyWebTemplateTheme(enabled ? "xmas" : "emerald");
 }
 
 try {
   const savedWeb = localStorage.getItem(WEB_THEME_KEY);
-  const savedXmas = localStorage.getItem(XMAS_STORAGE_KEY);
-  if (savedWeb) applyWebTemplateTheme(savedWeb);
-  else if (savedXmas === "0") applyWebTemplateTheme("classic");
-  else applyWebTemplateTheme("xmas");
+  applyWebTemplateTheme(savedWeb || "xmas");
 } catch (err) {
   applyWebTemplateTheme("xmas");
 }
@@ -4753,7 +4751,7 @@ document.querySelectorAll("#webThemeBar .wtheme-btn").forEach((btn) => {
 });
 
 if (btnXmasToggle) {
-  btnXmasToggle.addEventListener("click", () => applyWebTemplateTheme(xmasEnabled ? "classic" : "xmas"));
+  btnXmasToggle.addEventListener("click", () => applyWebTemplateTheme(xmasEnabled ? "emerald" : "xmas"));
 }
 
 if (xmasSnowCanvas) {
