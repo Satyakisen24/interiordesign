@@ -10,6 +10,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Subtle Logo Watermark Across Website -->
+  <div class="site-watermark" aria-hidden="true">
+    <img src="assets/brand-emblem.jpg" alt="" />
+  </div>
+
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup">
@@ -25,10 +30,13 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#quality">Material Quality</a></li>
         <li><a href="#estimator">Cost Estimator</a></li>
+        <li><a href="#payment-terms">Payment Terms</a></li>
         <li><a href="#team">Our Team</a></li>
       </ul>
 
       <div class="nav-cta">
+        <span class="client-nav-pill" id="navClientBadge" hidden></span>
+        <button type="button" class="btn btn-outline btn-logout" id="btnLogout" hidden>Logout</button>
         <a href="tel:+919748090966" class="btn btn-outline">Call Studio</a>
         <a href="#consult" class="btn btn-gold">Book 3D Design</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
@@ -72,8 +80,11 @@
           <div class="studio-topbar">
             <div class="scene-tabs" id="sceneTabs">
               <button class="scene-tab active" data-scene="living">Living Room</button>
-              <button class="scene-tab" data-scene="kitchen">Modular Kitchen</button>
+              <button class="scene-tab" data-scene="kitchen">Kitchen</button>
+              <button class="scene-tab" data-scene="dining">Dining Room</button>
               <button class="scene-tab" data-scene="bedroom">Bedroom</button>
+              <button class="scene-tab" data-scene="bathroom">Bathroom</button>
+              <button class="scene-tab" data-scene="balcony">Balcony</button>
             </div>
             <div class="cam-tools">
               <button class="tool-icon active" id="btnAutoRotate" title="Toggle Auto Orbit">↻ Orbit</button>
@@ -111,11 +122,13 @@
               <button type="button" class="room-pill active" data-targetroom="all">All Rooms</button>
               <button type="button" class="room-pill" data-targetroom="living">Living</button>
               <button type="button" class="room-pill" data-targetroom="kitchen">Kitchen</button>
+              <button type="button" class="room-pill" data-targetroom="dining">Dining</button>
               <button type="button" class="room-pill" data-targetroom="bed1">Bed 1</button>
               <button type="button" class="room-pill" data-targetroom="bed2">Bed 2</button>
               <button type="button" class="room-pill" data-targetroom="bed3">Bed 3</button>
               <button type="button" class="room-pill" data-targetroom="bed4">Bed 4</button>
               <button type="button" class="room-pill" data-targetroom="bath">Baths</button>
+              <button type="button" class="room-pill" data-targetroom="balcony">Balcony</button>
               <button type="button" class="tool-icon" id="btnResetRooms" title="Reset individual room colors">↺ Reset</button>
             </div>
             <div class="wall-style-group" id="wallStyleTabs">
@@ -127,8 +140,8 @@
           </div>
 
           <div class="studio-mode-bar">
-            <button type="button" class="mode-tab active" data-dtab="palettes">🎨 Wall, Floor, Light &amp; Upholstery Palettes</button>
-            <button type="button" class="mode-tab" data-dtab="furniture">🛋 Select Furniture Manually (<span id="dhFurnCount">15</span>)</button>
+            <button type="button" class="mode-tab active" data-dtab="palettes">🎨 Wall, Floor, Light, Fittings &amp; Upholstery</button>
+            <button type="button" class="mode-tab" data-dtab="furniture">🛋 Select Furniture &amp; Fittings (<span id="dhFurnCount">17</span>)</button>
           </div>
 
           <div class="ctrl-pane active" id="dh-pane-palettes">
@@ -181,6 +194,17 @@
                   <label class="custom-color-pill" title="Custom Sofa/Bed Fabric"><input type="color" id="dhPickFabric" value="#efe8dc" /> Fabric</label>
                 </div>
               </div>
+
+              <div class="ctrl-group ctrl-span-2">
+                <label>Bath, Kitchen &amp; Balcony Fittings Finish (Taps, Showers, Hardware &amp; Railings)</label>
+                <div class="chip-row" data-finish="fittings">
+                  <button class="swatch-chip active" data-val="custom" data-hex="#c79a4b"><span class="dot" style="background:#c79a4b"></span>Brushed Brass</button>
+                  <button class="swatch-chip" data-val="custom" data-hex="#25282e"><span class="dot" style="background:#25282e"></span>Matte Black</button>
+                  <button class="swatch-chip" data-val="custom" data-hex="#c9d2da"><span class="dot" style="background:#c9d2da"></span>Satin Chrome</button>
+                  <button class="swatch-chip" data-val="custom" data-hex="#b8735b"><span class="dot" style="background:#b8735b"></span>Rose Copper</button>
+                  <label class="custom-color-pill" title="Custom Hardware & Fittings Finish"><input type="color" id="dhPickFittings" value="#c79a4b" /> Fittings</label>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -200,7 +224,9 @@
               <label class="furn-check active"><input type="checkbox" data-dhfurn="wardrobe" checked /> Sliding Wardrobe</label>
               <label class="furn-check active"><input type="checkbox" data-dhfurn="study" checked /> Study Console</label>
               <label class="furn-check active"><input type="checkbox" data-dhfurn="dining" checked /> Dining Set</label>
+              <label class="furn-check active"><input type="checkbox" data-dhfurn="crockery" checked /> Crockery Unit</label>
               <label class="furn-check active"><input type="checkbox" data-dhfurn="baths" checked /> Bath Fixtures</label>
+              <label class="furn-check active"><input type="checkbox" data-dhfurn="balcony" checked /> Balcony Lounge</label>
             </div>
             <div style="display:flex; gap:0.5rem; padding:0 1.15rem 0.85rem; background:var(--dark-2);">
               <button type="button" class="tool-icon" id="dhAllFurn">Select All</button>
@@ -423,43 +449,209 @@
 
         <form class="panel-card" id="consult">
           <span class="eyebrow">Start Your Dream Home</span>
-          <h2 style="font-size:2.3rem; margin-bottom:0.35rem;">Book a Free Site Visit &amp; 3D Plan</h2>
-          <p style="font-size:0.9rem; color:var(--ink-soft);">Share your Kolkata property details and send directly via WhatsApp or Email.</p>
+          <h2 style="font-size:2.3rem; margin-bottom:0.35rem;">Book Site Visit &amp; 3D Consultation</h2>
+          <p style="font-size:0.9rem; color:var(--ink-soft);">Select your project area and distance from our Rajarhat / New Town base to calculate your consultation fee and send directly to Sandipan Samadder on WhatsApp.</p>
 
           <div class="form-grid">
             <div class="field">
-              <label for="cName">Your Name</label>
+              <label for="cName">Your Name *</label>
               <input id="cName" type="text" placeholder="Subhojit Chatterjee" required />
             </div>
             <div class="field">
-              <label for="cPhone">Phone / WhatsApp</label>
+              <label for="cPhone">Phone / WhatsApp *</label>
               <input id="cPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
             </div>
             <div class="field">
-              <label for="cArea">Kolkata Locality / Project</label>
-              <input id="cArea" type="text" placeholder="New Town / Ballygunge / Salt Lake" required />
+              <label for="cArea">Project Area *</label>
+              <select id="cArea" required>
+                <option value="Kolkata">Kolkata</option>
+                <option value="New Town">New Town</option>
+                <option value="Rajarhat">Rajarhat</option>
+                <option value="South 24 Parganas">South 24 Parganas</option>
+                <option value="North 24 Parganas">North 24 Parganas</option>
+                <option value="Outstation / Other">Outstation / Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cDistance">Distance from Operating Base *</label>
+              <select id="cDistance" required>
+                <option value="0-100 km" data-fee="Free">0 – 100 km (Free Consultation)</option>
+                <option value="100-300 km" data-fee="₹4,999/-">100 – 300 km (₹4,999/-)</option>
+                <option value="300-500 km" data-fee="₹8,999/-">300 – 500 km (₹8,999/-)</option>
+                <option value="500 km & above" data-fee="₹10,999/-">500 km &amp; above (₹10,999/-)</option>
+              </select>
             </div>
             <div class="field">
               <label for="cService">Primary Requirement</label>
               <select id="cService">
                 <option>Full Home Interior (Turnkey)</option>
                 <option>Modular Kitchen &amp; Wardrobes</option>
-                <option>Living Room &amp; False Ceiling</option>
-                <option>Master Bedroom &amp; Furniture</option>
+                <option>Living, Dining &amp; False Ceiling</option>
+                <option>Bedroom, Bathroom &amp; Balcony</option>
               </select>
             </div>
+            <div class="field">
+              <label>Consultation Charge</label>
+              <div class="consult-fee-pill" id="cConsultFeeBox">
+                <strong id="cFeeValue">FREE (₹0)</strong>
+                <span id="cFeeNote">0–100 km • Local visit complimentary</span>
+              </div>
+            </div>
             <div class="field full">
-              <label for="cNotes">3D Preferences &amp; Possession Date</label>
-              <textarea id="cNotes" rows="3" placeholder="Mention flat size, possession month, or preferred 3D finishes..."></textarea>
+              <label for="cNotes">3D Preferences, Exact Address &amp; Possession Date</label>
+              <textarea id="cNotes" rows="3" placeholder="Mention street/locality, flat size (1–4 BHK), possession month, or preferred 3D colors/fittings..."></textarea>
+            </div>
+            <div class="field full">
+              <label class="terms-agree-check">
+                <input type="checkbox" id="cAgreeTerms" checked required />
+                <span>I agree to the <a href="#payment-terms">Official Payment Terms &amp; Commercial Policy</a> (10% → 45% → 35% → 10% milestone split &amp; consultation fee slabs).</span>
+              </label>
             </div>
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-gold" style="flex:1;">Register Consultation</button>
-            <a id="waDirectBtn" href="https://wa.me/919748090966?text=Hello%20Dream%20Home%20Interior%20Kolkata%2C%20I%20would%20like%20a%203D%20interior%20consultation." target="_blank" rel="noopener" class="btn btn-outline">Send on WhatsApp</a>
+            <button type="submit" class="btn btn-gold" style="flex:1;">Send to Sandipan on WhatsApp →</button>
+            <a id="waDirectBtn" href="https://wa.me/919748090966?text=Hello%20Sandipan%2C%20I%20would%20like%20a%203D%20interior%20consultation." target="_blank" rel="noopener" class="btn btn-outline">Direct WhatsApp</a>
           </div>
           <div class="status-msg" id="consultStatus"></div>
         </form>
+      </div>
+    </section>
+
+    <!-- Official Company Payment Terms & Conditions (From Official Policy PDF + Distance Slabs) -->
+    <section class="section-pad terms-section" id="payment-terms">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Official Commercial Policy</span>
+            <h2>Payment Terms, Milestones &amp; Site Visit Charges</h2>
+          </div>
+          <p>
+            Operating Base: Rajarhat / New Town, Kolkata · Clear 100% milestone billing and distance-based consultation norms authorized by <strong>Sandipan Samadder</strong>.
+          </p>
+        </div>
+
+        <div class="terms-tables-grid">
+          <div class="panel-card">
+            <span class="eyebrow">1. Standard Project Payment Schedule</span>
+            <h3 style="font-size:1.55rem; margin-bottom:0.85rem;">100% Milestone Split</h3>
+            <div class="table-wrap">
+              <table class="policy-table">
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Payment Milestone</th>
+                    <th>% Value</th>
+                    <th>Cumulative</th>
+                    <th>Payment Due Trigger</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Stage 1</strong></td>
+                    <td>Confirmation Booking</td>
+                    <td><strong>10%</strong></td>
+                    <td>10%</td>
+                    <td>At project booking confirmation. <em>(Advance is fully adjustable against total project price.)</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stage 2</strong></td>
+                    <td>Second Installment</td>
+                    <td><strong>45%</strong></td>
+                    <td>55%</td>
+                    <td>Within 10 days of confirmation booking, prior to material procurement &amp; dispatch.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stage 3</strong></td>
+                    <td>Initial Working Stage (70% Work)</td>
+                    <td><strong>35%</strong></td>
+                    <td>90%</td>
+                    <td>At the initial working stage upon completion of 70% of site work.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stage 4</strong></td>
+                    <td>Final Handover</td>
+                    <td><strong>10%</strong></td>
+                    <td>100%</td>
+                    <td>Balance amount payable at the time of final handover &amp; key release.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">2. Site Visit &amp; Consultation Charges</span>
+            <h3 style="font-size:1.55rem; margin-bottom:0.85rem;">Distance Slabs (From Rajarhat / New Town)</h3>
+            <div class="table-wrap">
+              <table class="policy-table">
+                <thead>
+                  <tr>
+                    <th>Distance Slab (One-Way)</th>
+                    <th>Consultation Cost</th>
+                    <th>Inclusions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>0 – 100 km</strong></td>
+                    <td><span class="fee-tag free">FREE</span></td>
+                    <td>Complimentary consultation &amp; site discussion across Kolkata, New Town, Rajarhat, South 24 Parganas &amp; North 24 Parganas.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>100 – 300 km</strong></td>
+                    <td><span class="fee-tag">₹4,999/-</span></td>
+                    <td>On-site measurement &amp; planning; 3D Plans / Design adjusted against confirmed turnkey order.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>300 – 500 km</strong></td>
+                    <td><span class="fee-tag">₹8,999/-</span></td>
+                    <td>Detailed outstation site inspection, measurements, 3D concept planning &amp; structural review.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>500 km &amp; above</strong></td>
+                    <td><span class="fee-tag">₹10,999/-</span></td>
+                    <td>Full long-distance site survey, measurements &amp; 3D planning consultation.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top:1.5rem;">
+          <span class="eyebrow">3. Core Payment Policies &amp; Commercial Terms</span>
+          <div class="clauses-grid">
+            <div class="clause-item">
+              <strong>1. Advance Adjustment</strong>
+              <p>All advance money paid—including outstation consultation fees and the 10% confirmation booking advance—is fully adjusted against the total project price upon confirmation.</p>
+            </div>
+            <div class="clause-item">
+              <strong>2. Accepted Payment Modes</strong>
+              <p>All payments must be made strictly through traceable channels (<strong>NEFT / RTGS / IMPS / UPI / Account Payee Cheque</strong>) in favour of Dream-Home Interior with official receipts.</p>
+            </div>
+            <div class="clause-item">
+              <strong>3. Milestone Discipline &amp; Continuity</strong>
+              <p>Work scheduling, material dispatch, and site execution are linked directly to the <strong>10% → 45% → 35% → 10%</strong> schedule. Delays in milestone clearance may pause site work.</p>
+            </div>
+            <div class="clause-item">
+              <strong>4. Variations &amp; Extra Work</strong>
+              <p>Any design changes, material upgrades, or additional scope outside the signed quotation are treated as a Variation Order and require written approval and advance payment prior to execution.</p>
+            </div>
+            <div class="clause-item">
+              <strong>5. Statutory Taxes &amp; Logistics</strong>
+              <p>Applicable GST, government levies, and outstation freight / crating / transit insurance (where applicable) are billed separately as per actuals and prevailing norms.</p>
+            </div>
+            <div class="clause-item">
+              <strong>6. Non-Refundable Commitments</strong>
+              <p>Custom-ordered materials, booked travel tickets, and third-party vendor commitments placed against an approved order are non-refundable once confirmed or dispatched.</p>
+            </div>
+          </div>
+          <div class="signatory-strip">
+            <span><strong>For Dream-Home Interior:</strong> Sandipan Samadder (Authorized Signatory) • +91 97480 90966</span>
+            <span>Reg. No.: 0917P191226586220 • Sir Ramesh Mitra Road, Kolkata - 132</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -548,33 +740,55 @@
     </div>
   </footer>
 
-  <!-- Client Registration Popup Gate (Sends to Developer WhatsApp & Unlocks Website) -->
+  <!-- Client Register & Login Popup Gate (Sends to Sandipan's WhatsApp & Logs Client In) -->
   <div class="reg-modal-backdrop active" id="regModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
     <div class="reg-modal-card">
       <div class="reg-modal-head">
         <img src="assets/brand-emblem.jpg" alt="Dream Home Interior Emblem" class="reg-emblem" />
         <div>
-          <span class="eyebrow" style="margin-bottom:0.15rem;">Dream Home Interior • Kolkata</span>
-          <h2 id="regModalTitle">Register to View 3D Interior Studio</h2>
+          <span class="eyebrow" style="margin-bottom:0.15rem;">Dream Home Interior • Client Portal</span>
+          <h2 id="regModalTitle">Register &amp; Log In to 3D Studio</h2>
         </div>
       </div>
-      <p class="reg-modal-sub">
-        Please enter your contact details and preferred apartment size. Once you click <strong>Register</strong>, your enquiry is sent to our developer on WhatsApp and the full interactive 3D website opens immediately.
-      </p>
 
-      <form id="regPopupForm" class="reg-form">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="authTabRegister" data-authtab="register">New Client Register</button>
+        <button type="button" class="auth-tab" id="authTabLogin" data-authtab="login">Registered Client Login</button>
+      </div>
+
+      <!-- TAB 1: CLIENT REGISTRATION -->
+      <form id="regPopupForm" class="reg-form auth-pane active" data-authpane="register">
+        <p class="reg-modal-sub">
+          Register once to receive your client passcode, automatically send your project inquiry to <strong>Sandipan (+91 97480 90966)</strong> on WhatsApp, and log in to the full 3D website.
+        </p>
         <div class="form-grid">
           <div class="field">
             <label for="regName">Full Name *</label>
             <input id="regName" type="text" placeholder="Enter your full name" required />
           </div>
           <div class="field">
-            <label for="regPhone">WhatsApp / Phone Number *</label>
+            <label for="regPhone">WhatsApp / Mobile Number *</label>
             <input id="regPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
           </div>
           <div class="field">
-            <label for="regArea">City / Locality / Project *</label>
-            <input id="regArea" type="text" placeholder="e.g. New Town, Salt Lake, Guwahati" required />
+            <label for="regArea">Area / Region *</label>
+            <select id="regArea" required>
+              <option value="Kolkata">Kolkata</option>
+              <option value="New Town">New Town</option>
+              <option value="Rajarhat">Rajarhat</option>
+              <option value="South 24 Parganas">South 24 Parganas</option>
+              <option value="North 24 Parganas">North 24 Parganas</option>
+              <option value="Outstation / Other">Outstation / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regDistance">Distance from Base *</label>
+            <select id="regDistance" required>
+              <option value="0-100 km">0 – 100 km (Free Consultation)</option>
+              <option value="100-300 km">100 – 300 km (₹4,999/-)</option>
+              <option value="300-500 km">300 – 500 km (₹8,999/-)</option>
+              <option value="500 km & above">500 km &amp; above (₹10,999/-)</option>
+            </select>
           </div>
           <div class="field">
             <label for="regBhk">Select Layout Size</label>
@@ -585,25 +799,51 @@
               <option value="4">4 BHK (2,100 sq.ft)</option>
             </select>
           </div>
+          <div class="field">
+            <label for="regPin">Create Login PIN (4+ digits) *</label>
+            <input id="regPin" type="password" minlength="4" maxlength="12" placeholder="e.g. 1234" required />
+          </div>
           <div class="field full">
             <label for="regService">Project Requirement</label>
             <select id="regService">
               <option>Full Home Interior (Turnkey)</option>
               <option>Modular Kitchen &amp; Wardrobes</option>
-              <option>Living Room &amp; False Ceiling</option>
-              <option>Master Bedroom &amp; Furniture</option>
+              <option>Living, Dining &amp; False Ceiling</option>
+              <option>Bedroom, Bathroom &amp; Balcony</option>
             </select>
           </div>
           <div class="field full">
-            <label for="regNotes">Requirements / Notes (Optional)</label>
-            <textarea id="regNotes" rows="2" placeholder="Mention carpet area, possession timeline, or color/furniture preferences..."></textarea>
+            <label for="regNotes">Requirements / Address Notes (Optional)</label>
+            <textarea id="regNotes" rows="2" placeholder="Mention locality, carpet area, or interior preferences..."></textarea>
           </div>
         </div>
 
         <button type="submit" class="btn btn-gold reg-submit-btn" id="btnRegSubmit">
-          Register &amp; Open Website →
+          Register, Send to Sandipan (WhatsApp) &amp; Enter →
         </button>
-        <p class="reg-note">Developer WhatsApp: +91 97480 90966 (Sandipan Samadder) • Instant WhatsApp redirect + full 3D access</p>
+        <p class="reg-note">After registering, you can log back in anytime under <strong>Registered Client Login</strong> using your phone number &amp; PIN.</p>
+      </form>
+
+      <!-- TAB 2: CLIENT LOGIN -->
+      <form id="loginPopupForm" class="reg-form auth-pane" data-authpane="login">
+        <p class="reg-modal-sub">
+          Already registered? Enter your registered WhatsApp/Mobile number and 4-digit PIN to log in directly to the 3D Interior Studio.
+        </p>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="loginPhone">Registered Mobile / WhatsApp Number *</label>
+            <input id="loginPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div class="field full">
+            <label for="loginPin">Your Login PIN *</label>
+            <input id="loginPin" type="password" minlength="4" placeholder="Enter your PIN" required />
+          </div>
+        </div>
+        <div class="login-error-msg" id="loginErrorMsg"></div>
+        <button type="submit" class="btn btn-gold reg-submit-btn" id="btnLoginSubmit">
+          Log In to Website →
+        </button>
+        <p class="reg-note">New client? Switch to <strong>New Client Register</strong> above to get instant access.</p>
       </form>
     </div>
   </div>

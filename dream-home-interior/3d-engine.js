@@ -34,7 +34,8 @@ class Interior3DStudio {
       floor: null,
       wood: null,
       light: null,
-      fabric: "#efe8dc"
+      fabric: "#efe8dc",
+      fittings: "#c79a4b"
     };
     this.lightIntensity = 0.58;
 
@@ -43,6 +44,8 @@ class Interior3DStudio {
       coffeeTable: true,
       tv: true,
       dining: true,
+      crockery: true,
+      balcony: true,
       rug: true,
       plant: true,
       chandelier: true,
@@ -242,6 +245,11 @@ class Interior3DStudio {
         this.customColors.fabric = val;
       }
     }
+    if (type === "fittings") {
+      if (!this._applyFinishHex("fittings", val)) {
+        this.customColors.fittings = val;
+      }
+    }
     if (type === "light") {
       this.lightMode = val;
       this.customColors.light = null;
@@ -250,7 +258,7 @@ class Interior3DStudio {
   }
 
   setCustomColor(kind, hex) {
-    if (["wall", "floor", "wood", "fabric"].includes(kind) && this._applyFinishHex(kind, hex)) {
+    if (["wall", "floor", "wood", "fabric", "fittings"].includes(kind) && this._applyFinishHex(kind, hex)) {
       return;
     }
     this.customColors[kind] = hex;
@@ -269,7 +277,8 @@ class Interior3DStudio {
     const floor = ov.floor || this.customColors.floor || "#e6dfd3";
     const fab = ov.fabric || this.customColors.fabric || "#efe8dc";
     const fabBack = this._scaleHex(fab, 0.92);
-    return { wall, wood, floor, fab, fabBack };
+    const fittings = ov.fittings || this.customColors.fittings || "#c79a4b";
+    return { wall, wood, floor, fab, fabBack, fittings };
   }
 
   setLightIntensity(val) {
@@ -672,6 +681,156 @@ class Interior3DStudio {
         { id: "lamps", num: "3", pos: [1.42, 0.82, -1.92], title: "Warm Ambient Bedside Lighting", spec: "Two-way bed-head switching • 2700K glare-free shade • Floating veneer nightstands" },
         { id: "study", num: "4", pos: [2.25, 0.84, 0.2], title: "Integrated Vanity & Study", spec: "Compact 22\" deep floating console • Concealed power grommets • Custom matching mirror" }
       );
+    } else if (this.sceneKey === "dining") {
+      const st = this._roomStyle("dining");
+      const rWood = st.wood;
+      const rFab = st.fab;
+      const fit = st.fittings;
+      this._buildRoomShell(faces, 5.4, 2.95, 4.6, { floorColor: "#e6ded2", marbleFloor: true, roomId: "dining" });
+
+      if (this.furniture.rug) {
+        this._addBox(faces, -0.1, 0.02, 0.25, 3.3, 0.03, 2.45, this._scaleHex(rFab, 0.89), { layer: 1 });
+      }
+      if (this.furniture.dining) {
+        this._addShadow(faces, -0.1, 0.25, 2.55, 1.45);
+        this._addBox(faces, -0.1, 0.77, 0.25, 2.15, 0.07, 1.05, "#f5f0e7", { layer: 2, marble: true });
+        this._addBox(faces, -0.78, 0.38, 0.25, 0.18, 0.74, 0.56, rWood.dark, { layer: 2 });
+        this._addBox(faces, 0.58, 0.38, 0.25, 0.18, 0.74, 0.56, rWood.dark, { layer: 2 });
+        this._addBox(faces, -0.1, 0.72, 0.25, 1.45, 0.04, 0.12, fit, { layer: 2 });
+        for (const dx of [-0.75, -0.1, 0.55]) {
+          for (const sz of [-0.74, 0.74]) {
+            this._addBox(faces, dx, 0.45, 0.25 + sz, 0.44, 0.08, 0.44, rFab, { layer: 2 });
+            this._addBox(faces, dx, 0.74, 0.25 + sz + (sz < 0 ? -0.19 : 0.19), 0.44, 0.5, 0.06, rWood.main, { layer: 2 });
+          }
+        }
+      }
+      if (this.furniture.crockery) {
+        this._addShadow(faces, 0, -1.98, 3.2, 0.55);
+        this._addBox(faces, 0, 0.46, -2.02, 3.0, 0.88, 0.48, rWood.main, { layer: 2 });
+        this._addBox(faces, 0, 0.92, -2.02, 3.04, 0.05, 0.52, "#f3eee6", { layer: 2, marble: true });
+        this._addBox(faces, -0.85, 1.72, -2.1, 1.15, 1.45, 0.34, rWood.dark, { layer: 2 });
+        this._addBox(faces, -0.85, 1.72, -1.92, 1.05, 1.32, 0.03, "#9eb5c4", { layer: 3, alpha: 0.48 });
+        this._addBox(faces, -0.85, 2.38, -2.08, 1.05, 0.04, 0.28, light.tint, { layer: 3, emissive: true });
+        // Metallic brass/chrome framing & handles
+        this._addBox(faces, 0.55, 1.55, -2.23, 1.25, 0.95, 0.03, fit, { layer: 2 });
+        this._addBox(faces, 0.55, 1.55, -2.21, 1.15, 0.85, 0.02, "#cbd7e0", { layer: 3, alpha: 0.72 });
+      }
+      if (this.furniture.plant) {
+        this._addBox(faces, 2.2, 0.28, -1.8, 0.42, 0.52, 0.42, "#c9b9a3", { layer: 2 });
+        this._addBox(faces, 2.2, 1.05, -1.8, 0.58, 0.55, 0.58, "#59734d", { layer: 3 });
+      }
+      if (this.furniture.chandelier) {
+        this._addBox(faces, -0.5, 2.42, 0.25, 0.04, 0.82, 0.04, fit, { layer: 4 });
+        this._addBox(faces, 0.3, 2.42, 0.25, 0.04, 0.82, 0.04, fit, { layer: 4 });
+        this._addBox(faces, -0.1, 1.98, 0.25, 1.45, 0.1, 0.32, fit, { layer: 4 });
+        this._addBox(faces, -0.1, 1.91, 0.25, 1.38, 0.06, 0.24, light.tint, { layer: 4, emissive: true });
+      }
+
+      hotspots.push(
+        { id: "dn_table", num: "1", pos: [-0.1, 0.82, 0.25], title: "6-Seater Stone Dining Table", spec: "Honed Italian marble / quartz top • Fluted hardwood pedestals • Custom fabric chairs • ₹95k – ₹1.8L" },
+        { id: "dn_crockery", num: "2", pos: [-0.5, 1.55, -2.0], title: "Crockery Showcase & Sideboard", spec: "BWP ply credenza • Fluted smoked glass shutter + LED strip & mirror accent • ₹85k – ₹1.5L" },
+        { id: "dn_chandelier", num: "3", pos: [-0.1, 1.98, 0.25], title: "Linear Dining Pendant", spec: "Custom metal finish (Brass / Matte Black / Chrome) • 2700K warm dimming LED bar" },
+        { id: "dn_rug", num: "4", pos: [-1.2, 0.08, 0.8], title: "Woven Dining Area Rug", spec: "Stain-resistant flatweave runner coordinated with chair upholstery" }
+      );
+    } else if (this.sceneKey === "bathroom") {
+      const st = this._roomStyle("bath");
+      const rWood = st.wood;
+      const fit = st.fittings;
+      this._buildRoomShell(faces, 4.6, 2.95, 3.8, { floorColor: "#d3d9dc", marbleFloor: true, roomId: "bath" });
+
+      if (this.furniture.baths) {
+        // Feature textured accent wet wall behind shower
+        this._addBox(faces, 1.15, 1.42, -1.82, 2.05, 2.7, 0.04, this._scaleHex(st.wall.base, 0.88), { layer: 1 });
+        // Floating Vanity + Countertop + Vessel Basin + Tap + LED Backlit Mirror
+        this._addShadow(faces, -1.05, -1.5, 1.85, 0.58);
+        this._addBox(faces, -1.05, 0.58, -1.56, 1.75, 0.48, 0.52, rWood.main, { layer: 2 });
+        this._addBox(faces, -1.05, 0.84, -1.56, 1.8, 0.06, 0.56, "#f7f5f0", { layer: 2, marble: true });
+        this._addBox(faces, -1.05, 0.94, -1.54, 0.62, 0.16, 0.42, "#ffffff", { layer: 3 });
+        // Vanity mixer tap & handles in selected fitting finish
+        this._addBox(faces, -1.05, 1.04, -1.7, 0.06, 0.22, 0.06, fit, { layer: 3 });
+        this._addBox(faces, -1.05, 1.12, -1.62, 0.05, 0.05, 0.16, fit, { layer: 3 });
+        this._addBox(faces, -1.5, 0.6, -1.29, 0.35, 0.03, 0.03, fit, { layer: 3 });
+        this._addBox(faces, -0.6, 0.6, -1.29, 0.35, 0.03, 0.03, fit, { layer: 3 });
+        // LED Backlit Vanity Mirror
+        this._addBox(faces, -1.05, 1.66, -1.85, 1.56, 1.04, 0.03, light.tint, { layer: 2, emissive: true });
+        this._addBox(faces, -1.05, 1.66, -1.82, 1.46, 0.96, 0.03, fit, { layer: 3 });
+        this._addBox(faces, -1.05, 1.66, -1.8, 1.38, 0.88, 0.02, "#b8cdd9", { layer: 3, alpha: 0.86 });
+        // Wall-hung WC & flush plate
+        this._addBox(faces, -1.68, 0.36, 0.35, 0.56, 0.36, 0.42, "#f4f2ed", { layer: 2 });
+        this._addBox(faces, -2.02, 0.78, 0.35, 0.26, 1.1, 0.68, this._scaleHex(st.wall.accent, 0.94), { layer: 2 });
+        this._addBox(faces, -1.88, 0.98, 0.35, 0.03, 0.16, 0.24, fit, { layer: 3 });
+        // Towel rail fitting
+        this._addBox(faces, -2.22, 1.08, 1.18, 0.06, 0.05, 0.72, fit, { layer: 3 });
+        // Rain Shower Cubicle + Mixer + Illuminated Niche + Frameless Glass Partition
+        this._addBox(faces, 1.35, 1.55, -1.8, 0.06, 1.45, 0.06, fit, { layer: 3 });
+        this._addBox(faces, 1.35, 2.26, -1.55, 0.38, 0.04, 0.38, fit, { layer: 3 });
+        this._addBox(faces, 1.35, 1.08, -1.78, 0.28, 0.12, 0.08, fit, { layer: 3 });
+        this._addBox(faces, 2.22, 1.35, -0.95, 0.1, 0.42, 0.75, light.tint, { layer: 3, emissive: true });
+        this._addBox(faces, 0.25, 1.15, -0.75, 0.04, 2.25, 2.05, "#a9d0e4", { layer: 4, alpha: 0.35 });
+        this._addBox(faces, 0.25, 2.28, -0.75, 0.08, 0.05, 2.08, fit, { layer: 4 });
+      }
+      if (this.furniture.plant) {
+        this._addBox(faces, -1.85, 0.22, 1.35, 0.34, 0.4, 0.34, "#c9b9a3", { layer: 2 });
+        this._addBox(faces, -1.85, 0.62, 1.35, 0.44, 0.42, 0.44, "#59734d", { layer: 3 });
+      }
+
+      hotspots.push(
+        { id: "ba_vanity", num: "1", pos: [-1.05, 0.85, -1.55], title: "BWP 710 Vanity & LED Mirror", spec: "Moisture-proof HDHMR/BWP vanity • Countertop basin + backlit mirror • ₹48k – ₹90k" },
+        { id: "ba_shower", num: "2", pos: [1.35, 2.15, -1.55], title: "Thermostatic Rain Shower", spec: "Concealed diverter + overhead rain shower + LED wall niche in your selected fitting finish" },
+        { id: "ba_glass", num: "3", pos: [0.25, 1.25, -0.75], title: "10mm Toughened Glass Partition", spec: "Frameless shower enclosure with anodized Brass / Black / Chrome clamps" },
+        { id: "ba_wc", num: "4", pos: [-1.68, 0.48, 0.35], title: "Wall-Hung WC & Concealed Tank", spec: "Anti-skid matte floor tiles + Geberit/Kohler concealed cistern + designer flush plate" }
+      );
+    } else if (this.sceneKey === "balcony") {
+      const st = this._roomStyle("balcony");
+      const rWood = st.wood;
+      const rFab = st.fab;
+      const fit = st.fittings;
+      this._buildRoomShell(faces, 5.6, 2.85, 3.0, { floorColor: "#c5a482", marbleFloor: false, roomId: "balcony" });
+
+      // Outdoor WPC slatted wall panel + architectural sconces
+      for (let i = -10; i <= 10; i++) {
+        this._addBox(faces, i * 0.22, 1.4, -1.42, 0.08, 2.55, 0.06, rWood.main, { layer: 2 });
+      }
+      if (this.furniture.chandelier) {
+        for (const sx of [-1.6, 1.6]) {
+          this._addBox(faces, sx, 1.85, -1.36, 0.14, 0.28, 0.12, fit, { layer: 3 });
+          this._addBox(faces, sx, 1.85, -1.32, 0.1, 0.18, 0.06, light.tint, { layer: 3, emissive: true });
+        }
+      }
+      // Frameless Glass Balustrade along Front (+Z) with hardware posts & top rail
+      this._addBox(faces, 0, 0.58, 1.38, 5.45, 1.06, 0.05, "#a8cde0", { layer: 4, alpha: 0.38 });
+      this._addBox(faces, 0, 1.12, 1.38, 5.52, 0.06, 0.09, fit, { layer: 4 });
+      for (const px of [-2.65, -0.9, 0.9, 2.65]) {
+        this._addBox(faces, px, 0.56, 1.38, 0.07, 1.12, 0.09, fit, { layer: 4 });
+      }
+      if (this.furniture.rug) {
+        this._addBox(faces, 0, 0.025, 0.15, 2.9, 0.03, 1.6, this._scaleHex(rFab, 0.88), { layer: 1 });
+      }
+      if (this.furniture.balcony) {
+        // Two outdoor lounge armchairs + round/square bistro table
+        for (const cx of [-1.05, 1.05]) {
+          this._addShadow(faces, cx, 0.15, 0.82, 0.82);
+          this._addBox(faces, cx, 0.28, 0.15, 0.72, 0.32, 0.72, rFab, { layer: 2 });
+          this._addBox(faces, cx, 0.58, -0.15, 0.72, 0.42, 0.14, rWood.dark, { layer: 2 });
+          this._addBox(faces, cx - 0.32, 0.46, 0.15, 0.08, 0.28, 0.68, rWood.dark, { layer: 2 });
+          this._addBox(faces, cx + 0.32, 0.46, 0.15, 0.08, 0.28, 0.68, rWood.dark, { layer: 2 });
+        }
+        this._addBox(faces, 0, 0.24, 0.25, 0.1, 0.42, 0.1, fit, { layer: 2 });
+        this._addBox(faces, 0, 0.46, 0.25, 0.74, 0.06, 0.74, "#efe9de", { layer: 2, marble: true });
+      }
+      if (this.furniture.plant) {
+        this._addBox(faces, -2.2, 0.26, 0.72, 0.58, 0.48, 0.92, rWood.dark, { layer: 2 });
+        this._addBox(faces, -2.2, 0.78, 0.72, 0.64, 0.58, 0.96, "#58724b", { layer: 3 });
+        this._addBox(faces, 2.2, 0.26, -0.75, 0.52, 0.48, 0.52, "#c2ae96", { layer: 2 });
+        this._addBox(faces, 2.2, 0.85, -0.75, 0.66, 0.68, 0.66, "#658255", { layer: 3 });
+      }
+
+      hotspots.push(
+        { id: "bl_rail", num: "1", pos: [0, 1.05, 1.38], title: "12mm Toughened Glass Railing", spec: "Laminated safety glass with Brass / Matte Black / Chrome spigot posts & top rail" },
+        { id: "bl_lounge", num: "2", pos: [-1.05, 0.48, 0.15], title: "Weatherproof Balcony Lounge", spec: "Teak/WPC outdoor frames + UV-resistant Sunbrella cushions + marble side table" },
+        { id: "bl_wpc", num: "3", pos: [0, 1.45, -1.35], title: "Exterior WPC Fluted Cladding", spec: "Moisture & UV-proof wood-polymer louvers with warm IP65 outdoor sconces" },
+        { id: "bl_planter", num: "4", pos: [-2.2, 0.72, 0.72], title: "Built-In Deck & Planter Box", spec: "Anti-skid wooden deck tile / outdoor stone flooring + waterproofed planter troughs" }
+      );
     } else {
       this._buildBhkLayout(faces, hotspots, this.sceneKey);
     }
@@ -792,18 +951,21 @@ class Interior3DStudio {
     this._addBox(faces, cx, 0.018, cz, w - 0.08, 0.032, d - 0.08, floorHex, { layer: 0 });
     if (!this.furniture.baths) return;
     const wood = st.wood;
+    const fit = st.fittings;
     this._addBox(faces, cx - w * 0.25, 0.44, cz - d * 0.28, 0.88, 0.46, 0.46, wood.dark, { layer: 2 });
     this._addBox(faces, cx - w * 0.25, 0.7, cz - d * 0.28, 0.52, 0.12, 0.38, "#f7f5f0", { layer: 3 });
-    this._addBox(faces, cx - w * 0.25, 1.24, cz - d * 0.44, 0.76, 0.68, 0.04, "#9eb5c4", { layer: 3, alpha: 0.85 });
+    this._addBox(faces, cx - w * 0.25, 0.84, cz - d * 0.39, 0.05, 0.14, 0.08, fit, { layer: 3 });
+    this._addBox(faces, cx - w * 0.25, 1.24, cz - d * 0.44, 0.76, 0.68, 0.04, fit, { layer: 3 });
     this._addBox(faces, cx + w * 0.24, 0.24, cz - d * 0.26, 0.42, 0.42, 0.58, "#f4f2ed", { layer: 2 });
     this._addBox(faces, cx + w * 0.24, 0.56, cz - d * 0.42, 0.42, 0.42, 0.22, "#f4f2ed", { layer: 2 });
+    this._addBox(faces, cx + w * 0.28, 1.65, cz + d * 0.35, 0.16, 0.04, 0.16, fit, { layer: 3 });
     const glassH = this.wallMode === "low" ? 1.1 : 1.95;
     this._addBox(faces, cx + w * 0.06, glassH / 2, cz + d * 0.22, 0.04, glassH, d * 0.46, "#b9d4e2", { layer: 4, alpha: 0.36 });
   }
 
   _addDiningSet(faces, cx, cz, seats = 4) {
     if (!this.furniture.dining) return;
-    const st = this._roomStyle("living");
+    const st = this._roomStyle("dining");
     const wood = st.wood;
     const fab = st.fab;
     const tw = seats >= 6 ? 1.85 : 1.35;
@@ -822,9 +984,16 @@ class Interior3DStudio {
   }
 
   _addBalconyStrip(faces, cx, cz, w, d) {
-    this._addBox(faces, cx, 0.025, cz, w, 0.04, d, "#b99776", { layer: 1 });
+    const st = this._roomStyle("balcony");
+    const balFloor = this.roomOverrides.balcony?.floor || this.customColors.floor || "#b99776";
+    this._addBox(faces, cx, 0.025, cz, w, 0.04, d, balFloor, { layer: 1 });
     this._addBox(faces, cx, 0.56, cz + d / 2 - 0.04, w, 1.02, 0.05, "#a8cde0", { layer: 4, alpha: 0.4 });
-    this._addBox(faces, cx, 1.08, cz + d / 2 - 0.04, w + 0.04, 0.05, 0.08, "#2a2d33", { layer: 4 });
+    this._addBox(faces, cx, 1.08, cz + d / 2 - 0.04, w + 0.04, 0.05, 0.08, st.fittings, { layer: 4 });
+    if (this.furniture.balcony) {
+      this._addBox(faces, cx - 0.45, 0.24, cz, 0.48, 0.3, 0.48, st.fab, { layer: 2 });
+      this._addBox(faces, cx + 0.45, 0.24, cz, 0.48, 0.3, 0.48, st.fab, { layer: 2 });
+      this._addBox(faces, cx, 0.22, cz, 0.36, 0.32, 0.36, st.wood.dark, { layer: 2 });
+    }
     if (this.furniture.plant) {
       this._addBox(faces, cx - w * 0.38, 0.25, cz + 0.1, 0.36, 0.42, 0.36, "#c2ae96", { layer: 2 });
       this._addBox(faces, cx - w * 0.38, 0.65, cz + 0.1, 0.46, 0.44, 0.46, "#58724b", { layer: 3 });

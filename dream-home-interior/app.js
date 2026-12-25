@@ -21,7 +21,10 @@ const studio3D = new Interior3DStudio("room3DCanvas", {
     const names = {
       living: "Living Room & False Ceiling 3D",
       kitchen: "Modular Kitchen & Island 3D",
+      dining: "Dining Room & Crockery Wall 3D",
       bedroom: "Master Bedroom & Wardrobe 3D",
+      bathroom: "Luxury Bathroom & Fittings 3D",
+      balcony: "Glass & WPC Balcony Lounge 3D",
       bhk1: "1 BHK Smart Apartment Cutaway (580 sq.ft)",
       bhk2: "2 BHK Family Residence Cutaway (980 sq.ft)",
       bhk3: "3 BHK Corner Luxury Cutaway (1,420 sq.ft)",
@@ -37,11 +40,14 @@ const studio3D = new Interior3DStudio("room3DCanvas", {
 const sceneRoomsMap = {
   living: ["all", "living"],
   kitchen: ["all", "kitchen"],
+  dining: ["all", "dining"],
   bedroom: ["all", "bed1"],
+  bathroom: ["all", "bath"],
+  balcony: ["all", "balcony"],
   bhk1: ["all", "living", "kitchen", "bed1", "bath"],
-  bhk2: ["all", "living", "kitchen", "bed1", "bed2", "bath"],
-  bhk3: ["all", "living", "kitchen", "bed1", "bed2", "bed3", "bath"],
-  bhk4: ["all", "living", "kitchen", "bed1", "bed2", "bed3", "bed4", "bath"]
+  bhk2: ["all", "living", "kitchen", "dining", "bed1", "bed2", "bath", "balcony"],
+  bhk3: ["all", "living", "kitchen", "dining", "bed1", "bed2", "bed3", "bath", "balcony"],
+  bhk4: ["all", "living", "kitchen", "dining", "bed1", "bed2", "bed3", "bed4", "bath", "balcony"]
 };
 
 function syncTargetRoomPills(sceneKey) {
@@ -140,7 +146,7 @@ document.querySelectorAll(".chip-row[data-finish]").forEach((row) => {
       } else {
         studio3D.setFinish(type, chip.dataset.val);
       }
-      const pMap = { wall: "dhPickWall", floor: "dhPickFloor", wood: "dhPickWood", light: "dhPickLight", fabric: "dhPickFabric" };
+      const pMap = { wall: "dhPickWall", floor: "dhPickFloor", wood: "dhPickWood", light: "dhPickLight", fabric: "dhPickFabric", fittings: "dhPickFittings" };
       const pk = document.getElementById(pMap[type]);
       if (pk && chip.dataset.hex) pk.value = chip.dataset.hex;
       syncNotesWith3D();
@@ -153,7 +159,8 @@ document.querySelectorAll(".chip-row[data-finish]").forEach((row) => {
   { id: "dhPickFloor", kind: "floor" },
   { id: "dhPickWood", kind: "wood" },
   { id: "dhPickLight", kind: "light" },
-  { id: "dhPickFabric", kind: "fabric" }
+  { id: "dhPickFabric", kind: "fabric" },
+  { id: "dhPickFittings", kind: "fittings" }
 ].forEach(({ id, kind }) => {
   const el = document.getElementById(id);
   el.addEventListener("input", () => {
@@ -297,7 +304,30 @@ function syncNotesWith3D() {
   }
 }
 
-// Consultation Form + Dynamic WhatsApp Link
+// Consultation Form (Area + Distance Consultation Fee + Terms) -> Sandipan WhatsApp
+const distanceFeeMap = {
+  "0-100 km": { label: "FREE (₹0)", note: "0–100 km • Local site consultation complimentary" },
+  "100-300 km": { label: "₹4,999/-", note: "100–300 km • On-site measurement & 3D planning fee" },
+  "300-500 km": { label: "₹8,999/-", note: "300–500 km • Outstation visit, survey & 3D consultation" },
+  "500 km & above": { label: "₹10,999/-", note: "500+ km • Long-distance site visit & architectural planning" }
+};
+
+const cDistanceEl = document.getElementById("cDistance");
+const cFeeValue = document.getElementById("cFeeValue");
+const cFeeNote = document.getElementById("cFeeNote");
+
+function syncConsultFeeDisplay() {
+  if (!cDistanceEl || !cFeeValue || !cFeeNote) return;
+  const info = distanceFeeMap[cDistanceEl.value] || distanceFeeMap["0-100 km"];
+  cFeeValue.textContent = info.label;
+  cFeeNote.textContent = info.note;
+}
+
+if (cDistanceEl) {
+  cDistanceEl.addEventListener("change", syncConsultFeeDisplay);
+  syncConsultFeeDisplay();
+}
+
 const consultForm = document.getElementById("consult");
 const waBtn = document.getElementById("waDirectBtn");
 
@@ -305,54 +335,120 @@ consultForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("cName").value.trim();
   const phone = document.getElementById("cPhone").value.trim();
-  const area = document.getElementById("cArea").value.trim();
+  const area = document.getElementById("cArea").value;
+  const dist = cDistanceEl ? cDistanceEl.value : "0-100 km";
+  const fee = (distanceFeeMap[dist] || distanceFeeMap["0-100 km"]).label;
   const service = document.getElementById("cService").value;
   const notes = document.getElementById("cNotes").value.trim();
 
   const msg = encodeURIComponent(
-    `Hello Dream Home Interior Kolkata,\nName: ${name}\nPhone: ${phone}\nLocality: ${area}\nRequirement: ${service}\nEstimate: ${activeBhk} BHK (${inrEstimate.textContent})\nNotes: ${notes}`
+    `Hello Sandipan (Dream Home Interior),\nName: ${name}\nPhone: ${phone}\nArea: ${area}\nDistance: ${dist} (Consultation Fee: ${fee})\nRequirement: ${service}\nEstimate: ${activeBhk} BHK (${inrEstimate.textContent})\nPayment Terms Agreed: Yes (10% -> 45% -> 35% -> 10%)\nNotes: ${notes}`
   );
   const waUrl = `https://wa.me/919748090966?text=${msg}`;
   waBtn.href = waUrl;
   window.open(waUrl, "_blank", "noopener");
 
   const status = document.getElementById("consultStatus");
-  status.textContent = `Thank you, ${name}. Opening WhatsApp to send your ${area} consultation brief directly to Sandipan Samadder (+91 97480 90966).`;
+  status.textContent = `Thank you, ${name}. Opening Sandipan Samadder's WhatsApp (+91 97480 90966) with your ${area} (${dist}, Fee: ${fee}) consultation request.`;
   status.classList.add("show");
 });
 
-// Popup Registration Gate -> Sends to Developer WhatsApp & Unlocks Website
+// Popup Register & Client Login Gate -> Sends Registration to Sandipan's WhatsApp & Logs Client In
 const DEV_WHATSAPP_NUMBER = "919748090966";
-const REG_STORAGE_KEY = "dhClientRegistered_v1";
+const CLIENTS_DB_KEY = "dhClientsDB_v1";
+const ACTIVE_CLIENT_KEY = "dhActiveClient_v1";
 const regModalBackdrop = document.getElementById("regModalBackdrop");
 const regPopupForm = document.getElementById("regPopupForm");
+const loginPopupForm = document.getElementById("loginPopupForm");
+const loginErrorMsg = document.getElementById("loginErrorMsg");
 const regSuccessToast = document.getElementById("regSuccessToast");
 const regWaBackup = document.getElementById("regWaBackup");
+const navClientBadge = document.getElementById("navClientBadge");
+const btnLogout = document.getElementById("btnLogout");
+
+function normPhone(p) {
+  const digits = String(p || "").replace(/\D/g, "");
+  return digits.length >= 10 ? digits.slice(-10) : digits;
+}
+
+function loadClientsDB() {
+  try {
+    return JSON.parse(localStorage.getItem(CLIENTS_DB_KEY) || "[]");
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveClientsDB(list) {
+  try {
+    localStorage.setItem(CLIENTS_DB_KEY, JSON.stringify(list));
+  } catch (err) {}
+}
+
+function switchAuthTab(tabName) {
+  document.querySelectorAll("[data-authtab]").forEach((t) => t.classList.toggle("active", t.dataset.authtab === tabName));
+  document.querySelectorAll("[data-authpane]").forEach((p) => p.classList.toggle("active", p.dataset.authpane === tabName));
+  if (loginErrorMsg) loginErrorMsg.classList.remove("show");
+}
+
+document.querySelectorAll("[data-authtab]").forEach((btn) => {
+  btn.addEventListener("click", () => switchAuthTab(btn.dataset.authtab));
+});
+
+function prefillFromClient(client) {
+  if (!client) return;
+  if (client.bhk && bhkBase[client.bhk]) {
+    setActiveBhkFrom3D(client.bhk);
+    const targetScene = `bhk${client.bhk}`;
+    syncSceneButtons(targetScene);
+    studio3D.setScene(targetScene);
+  }
+  const cName = document.getElementById("cName");
+  const cPhone = document.getElementById("cPhone");
+  const cArea = document.getElementById("cArea");
+  const cService = document.getElementById("cService");
+  if (cName) cName.value = client.name || "";
+  if (cPhone) cPhone.value = client.phone || "";
+  if (cArea && client.area) cArea.value = client.area;
+  if (cDistanceEl && client.distKey) {
+    cDistanceEl.value = client.distKey;
+    syncConsultFeeDisplay();
+  }
+  if (cService && client.service) cService.value = client.service;
+  if (navClientBadge) {
+    navClientBadge.textContent = `Logged in: ${client.name}`;
+    navClientBadge.hidden = false;
+  }
+  if (btnLogout) btnLogout.hidden = false;
+}
 
 function unlockWebsiteView() {
   document.body.classList.remove("reg-locked");
   if (regModalBackdrop) regModalBackdrop.classList.remove("active");
 }
 
-function lockWithRegistrationPopup() {
+function lockWithRegistrationPopup(defaultTab = "register") {
+  switchAuthTab(defaultTab);
   document.body.classList.add("reg-locked");
   if (regModalBackdrop) regModalBackdrop.classList.add("active");
 }
 
 function initRegistrationGate() {
   const forceShow = window.location.search.includes("register=1");
-  let saved = null;
+  let active = null;
   try {
-    const raw = localStorage.getItem(REG_STORAGE_KEY);
-    if (raw) saved = JSON.parse(raw);
+    const raw = localStorage.getItem(ACTIVE_CLIENT_KEY);
+    if (raw) active = JSON.parse(raw);
   } catch (err) {
-    saved = null;
+    active = null;
   }
 
-  if (saved && !forceShow) {
+  if (active && !forceShow) {
+    prefillFromClient(active);
     unlockWebsiteView();
   } else {
-    lockWithRegistrationPopup();
+    const hasRegisteredUsers = loadClientsDB().length > 0;
+    lockWithRegistrationPopup(hasRegisteredUsers ? "login" : "register");
   }
 }
 
@@ -363,63 +459,89 @@ if (regPopupForm) {
     e.preventDefault();
     const name = document.getElementById("regName").value.trim();
     const phone = document.getElementById("regPhone").value.trim();
-    const area = document.getElementById("regArea").value.trim();
+    const area = document.getElementById("regArea").value;
+    const distKey = document.getElementById("regDistance").value;
+    const feeLabel = (distanceFeeMap[distKey] || distanceFeeMap["0-100 km"]).label;
+    const distance = `${distKey} (${feeLabel})`;
     const bhk = document.getElementById("regBhk").value;
+    const pin = document.getElementById("regPin").value.trim();
     const service = document.getElementById("regService").value;
     const notes = document.getElementById("regNotes").value.trim();
 
-    if (!name || !phone || !area) return;
+    if (!name || !phone || !pin) return;
+
+    const clientProfile = { name, phone, phoneKey: normPhone(phone), pin, area, distance, distKey, bhk, service, notes, ts: Date.now() };
+    const db = loadClientsDB().filter((c) => c.phoneKey !== clientProfile.phoneKey);
+    db.push(clientProfile);
+    saveClientsDB(db);
+    try {
+      localStorage.setItem(ACTIVE_CLIENT_KEY, JSON.stringify(clientProfile));
+    } catch (err) {}
 
     const waText = [
-      "New Client Registration — Dream Home Interior 3D Website",
+      "New Client Registration — Dream Home Interior",
       `Name: ${name}`,
-      `Phone / WhatsApp: ${phone}`,
-      `Locality / Project: ${area}`,
+      `Client Mobile / WhatsApp: ${phone}`,
+      `Area: ${area}`,
+      `Distance Slab: ${distance}`,
       `Selected Layout: ${bhk} BHK`,
-      `Service Requirement: ${service}`,
+      `Service: ${service}`,
       notes ? `Notes: ${notes}` : null
     ]
       .filter(Boolean)
       .join("\n");
 
     const waUrl = `https://wa.me/${DEV_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-
-    try {
-      localStorage.setItem(
-        REG_STORAGE_KEY,
-        JSON.stringify({ name, phone, area, bhk, service, notes, ts: Date.now() })
-      );
-    } catch (err) {
-      // Ignore storage failures in restricted contexts
-    }
-
-    // Sync selected BHK layout & pre-fill consultation form
-    setActiveBhkFrom3D(bhk);
-    const targetScene = `bhk${bhk}`;
-    syncSceneButtons(targetScene);
-    studio3D.setScene(targetScene);
-
-    const cName = document.getElementById("cName");
-    const cPhone = document.getElementById("cPhone");
-    const cArea = document.getElementById("cArea");
-    const cService = document.getElementById("cService");
-    if (cName) cName.value = name;
-    if (cPhone) cPhone.value = phone;
-    if (cArea) cArea.value = area;
-    if (cService) cService.value = service;
     waBtn.href = waUrl;
     if (regWaBackup) regWaBackup.href = waUrl;
 
-    // Send to Developer WhatsApp and unlock full website for client
+    prefillFromClient(clientProfile);
     window.open(waUrl, "_blank", "noopener");
     unlockWebsiteView();
     if (regSuccessToast) regSuccessToast.classList.add("show");
   });
 }
 
+if (loginPopupForm) {
+  loginPopupForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const phoneKey = normPhone(document.getElementById("loginPhone").value);
+    const pin = document.getElementById("loginPin").value.trim();
+    const db = loadClientsDB();
+    const match = db.find((c) => c.phoneKey === phoneKey && c.pin === pin);
+
+    if (!match) {
+      if (loginErrorMsg) {
+        loginErrorMsg.textContent = db.length
+          ? "Mobile number or PIN did not match a registered client. Please check your details or register below."
+          : "No registered account found on this browser yet. Please register first under New Client Register.";
+        loginErrorMsg.classList.add("show");
+      }
+      return;
+    }
+
+    try {
+      localStorage.setItem(ACTIVE_CLIENT_KEY, JSON.stringify(match));
+    } catch (err) {}
+    prefillFromClient(match);
+    unlockWebsiteView();
+  });
+}
+
+if (btnLogout) {
+  btnLogout.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(ACTIVE_CLIENT_KEY);
+    } catch (err) {}
+    if (navClientBadge) navClientBadge.hidden = true;
+    btnLogout.hidden = true;
+    lockWithRegistrationPopup("login");
+  });
+}
+
 const btnOpenRegModal = document.getElementById("btnOpenRegModal");
 if (btnOpenRegModal) {
-  btnOpenRegModal.addEventListener("click", () => lockWithRegistrationPopup());
+  btnOpenRegModal.addEventListener("click", () => lockWithRegistrationPopup("register"));
 }
 
 const btnCloseToast = document.getElementById("btnCloseToast");
