@@ -141,7 +141,7 @@ h3 {
   display: block;
   font-family: var(--font-serif);
   font-size: 1.35rem;
-  color: var(--dark);
+  color: var(--heading, var(--dark));
   line-height: 1;
 }
 
@@ -851,9 +851,9 @@ h3 {
 }
 
 .opt-pill.active {
-  background: var(--dark);
-  color: #f8f3ea;
-  border-color: var(--dark);
+  background: var(--gold);
+  color: #fff8ec;
+  border-color: var(--gold);
 }
 
 .budget-box {
@@ -1585,72 +1585,70 @@ body.xmas-theme .btn-gold {
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-body[data-webtheme="classic"] {
-  --bg: #faf6ef;
-  --bg-warm: #f2eadf;
-  --surface: #ffffff;
-  --nav-bg: rgba(250, 246, 239, 0.92);
-  --hero-glow: #f6ead6;
-  --gold: #b48341;
-  --gold-light: #d7ad6b;
-  --gold-dark: #8c6128;
+body.theme-dark .site-watermark img {
+  mix-blend-mode: screen;
+  filter: invert(0.92) sepia(0.28);
+  opacity: 0.06;
 }
 
-body[data-webtheme="emerald"] {
-  --bg: #f3f8f4;
-  --bg-warm: #e4efe6;
-  --surface: #ffffff;
-  --nav-bg: rgba(243, 248, 244, 0.93);
-  --hero-glow: #d8ecde;
-  --ink: #16261f;
-  --ink-soft: #435c50;
-  --heading: #103226;
-  --gold: #1f7356;
-  --gold-light: #7cc5a6;
-  --gold-dark: #14523d;
-  --border: rgba(31, 115, 86, 0.24);
+body.theme-dark .field input,
+body.theme-dark .field select,
+body.theme-dark .field textarea {
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--ink);
+  border-color: var(--border);
 }
 
-body[data-webtheme="navy"] {
-  --bg: #f4f6fb;
-  --bg-warm: #e6ebf5;
-  --surface: #ffffff;
-  --nav-bg: rgba(244, 246, 251, 0.93);
-  --hero-glow: #dce5f7;
-  --ink: #162033;
-  --ink-soft: #4b5873;
-  --heading: #101f3d;
-  --gold: #264d8f;
-  --gold-light: #d4aa5d;
-  --gold-dark: #173466;
-  --border: rgba(38, 77, 143, 0.22);
+body.theme-dark .spec-pills span,
+body.theme-dark .budget-box,
+body.theme-dark .consult-fee-pill,
+body.theme-dark .clause-item,
+body.theme-dark .policy-table thead th,
+body.theme-dark .auth-tabs {
+  background: rgba(0, 0, 0, 0.24);
 }
 
-body[data-webtheme="terracotta"] {
-  --bg: #fbf4ef;
-  --bg-warm: #f3e4da;
-  --surface: #ffffff;
-  --nav-bg: rgba(251, 244, 239, 0.93);
-  --hero-glow: #f5ddd0;
-  --ink: #2c1b16;
-  --ink-soft: #6e4e44;
-  --heading: #3d1d14;
-  --gold: #b8563c;
-  --gold-light: #e2a287;
-  --gold-dark: #8c3923;
-  --border: rgba(184, 86, 60, 0.24);
+body.theme-dark .fee-tag.free {
+  background: rgba(44, 138, 75, 0.28);
+  color: #a7f3be;
+}
+
+body.theme-dark .status-msg {
+  background: rgba(44, 138, 75, 0.25);
+  color: #b7f5ca;
+}
+
+body[data-webtheme="xmas"] {
+  --bg: #0f261c;
+  --bg-warm: #163327;
+  --surface: #1b3d2f;
+  --dark: #091811;
+  --dark-2: #12291f;
+  --nav-bg: rgba(15, 38, 28, 0.94);
+  --hero-glow: #421822;
+  --btn-outline-bg: rgba(255, 255, 255, 0.08);
+  --ink: #f7f0e4;
+  --ink-soft: #cad9cf;
+  --heading: #fff5e1;
+  --gold: #c92a3d;
+  --gold-light: #f0c975;
+  --gold-dark: #f0c975;
+  --border: rgba(240, 201, 117, 0.28);
+  --border-dark: rgba(255, 245, 225, 0.16);
 }
 
 body[data-webtheme="obsidian"] {
   --bg: #12100e;
   --bg-warm: #1a1714;
-  --surface: #211d19;
-  --nav-bg: rgba(18, 16, 14, 0.92);
-  --hero-glow: #2e2418;
+  --surface: #221d18;
+  --dark: #0c0a09;
+  --dark-2: #181411;
+  --nav-bg: rgba(18, 16, 14, 0.93);
+  --hero-glow: #302417;
   --btn-outline-bg: rgba(255, 255, 255, 0.08);
   --ink: #f4ede3;
-  --ink-soft: #bfb4a4;
-  --heading: #f8efe1;
+  --ink-soft: #c7bba9;
+  --heading: #f9efe0;
   --gold: #d4a157;
   --gold-light: #f0ca86;
   --gold-dark: #e6ba74;
@@ -1658,50 +1656,125 @@ body[data-webtheme="obsidian"] {
   --border-dark: rgba(244, 237, 227, 0.16);
 }
 
-body[data-webtheme="obsidian"] .site-watermark img {
-  mix-blend-mode: screen;
-  filter: invert(0.92) sepia(0.28);
-  opacity: 0.055;
+body[data-webtheme="emerald"] {
+  --bg: #10241d;
+  --bg-warm: #163128;
+  --surface: #1c3d32;
+  --dark: #091712;
+  --dark-2: #122a22;
+  --nav-bg: rgba(16, 36, 29, 0.94);
+  --hero-glow: #1b4f3d;
+  --btn-outline-bg: rgba(255, 255, 255, 0.08);
+  --ink: #eef6f1;
+  --ink-soft: #b9d2c5;
+  --heading: #f6fbf8;
+  --gold: #d1a554;
+  --gold-light: #ebd08c;
+  --gold-dark: #ebd08c;
+  --border: rgba(209, 165, 84, 0.28);
+  --border-dark: rgba(238, 246, 241, 0.16);
 }
 
-body[data-webtheme="obsidian"] .reg-modal-card,
-body[data-webtheme="obsidian"] .panel-card,
-body[data-webtheme="obsidian"] .team-card,
-body[data-webtheme="obsidian"] .card-3d,
-body[data-webtheme="obsidian"] .quality-tile,
-body[data-webtheme="obsidian"] .clause-item {
-  background: var(--surface);
-  color: var(--ink);
+body[data-webtheme="navy"] {
+  --bg: #0e182b;
+  --bg-warm: #14223d;
+  --surface: #1a2c4f;
+  --dark: #09101d;
+  --dark-2: #121d33;
+  --nav-bg: rgba(14, 24, 43, 0.94);
+  --hero-glow: #1e3766;
+  --btn-outline-bg: rgba(255, 255, 255, 0.08);
+  --ink: #eef3fb;
+  --ink-soft: #bac7df;
+  --heading: #ffffff;
+  --gold: #cfa04e;
+  --gold-light: #edd08c;
+  --gold-dark: #edd08c;
+  --border: rgba(207, 160, 78, 0.28);
+  --border-dark: rgba(238, 243, 251, 0.16);
 }
 
-body[data-webtheme="obsidian"] .field input,
-body[data-webtheme="obsidian"] .field select,
-body[data-webtheme="obsidian"] .field textarea {
-  background: #141210;
-  color: var(--ink);
-  border-color: var(--border);
+body[data-webtheme="burgundy"] {
+  --bg: #241016;
+  --bg-warm: #33161f;
+  --surface: #401c28;
+  --dark: #16090d;
+  --dark-2: #240f16;
+  --nav-bg: rgba(36, 16, 22, 0.94);
+  --hero-glow: #592232;
+  --btn-outline-bg: rgba(255, 255, 255, 0.08);
+  --ink: #fbf1f3;
+  --ink-soft: #dfb9c1;
+  --heading: #fff5f7;
+  --gold: #d6a45c;
+  --gold-light: #f3d296;
+  --gold-dark: #f3d296;
+  --border: rgba(214, 164, 92, 0.28);
+  --border-dark: rgba(251, 241, 243, 0.16);
 }
 
-body[data-webtheme="obsidian"] .xmas-ribbon {
-  background: #1f1b16;
-  border-bottom-color: rgba(212, 161, 87, 0.35);
+body[data-webtheme="plum"] {
+  --bg: #1e1326;
+  --bg-warm: #2b1b36;
+  --surface: #362244;
+  --dark: #120b17;
+  --dark-2: #1f1328;
+  --nav-bg: rgba(30, 19, 38, 0.94);
+  --hero-glow: #47295c;
+  --btn-outline-bg: rgba(255, 255, 255, 0.08);
+  --ink: #f7effb;
+  --ink-soft: #d3bfe0;
+  --heading: #fcf7ff;
+  --gold: #d98c84;
+  --gold-light: #f4bbb3;
+  --gold-dark: #f4bbb3;
+  --border: rgba(217, 140, 132, 0.3);
+  --border-dark: rgba(247, 239, 251, 0.16);
 }
 
-body[data-webtheme="emerald"] .xmas-ribbon {
-  background: linear-gradient(90deg, #103226, #1f7356, #103226);
+body[data-webtheme="terracotta"] {
+  --bg: #ebd3c1;
+  --bg-warm: #dfbfaa;
+  --surface: #f5e2d3;
+  --nav-bg: rgba(235, 211, 193, 0.94);
+  --hero-glow: #f7cfb4;
+  --btn-outline-bg: rgba(245, 226, 211, 0.85);
+  --ink: #2c1812;
+  --ink-soft: #633d32;
+  --heading: #381810;
+  --gold: #b54d32;
+  --gold-light: #e59d7e;
+  --gold-dark: #87321d;
+  --border: rgba(181, 77, 50, 0.28);
 }
 
-body[data-webtheme="navy"] .xmas-ribbon {
-  background: linear-gradient(90deg, #101f3d, #264d8f, #101f3d);
+body[data-webtheme="classic"] {
+  --bg: #eadcc8;
+  --bg-warm: #decab0;
+  --surface: #f3e8d8;
+  --nav-bg: rgba(234, 220, 200, 0.94);
+  --hero-glow: #f5dec0;
+  --btn-outline-bg: rgba(243, 232, 216, 0.85);
+  --ink: #241c14;
+  --ink-soft: #5c4936;
+  --heading: #1c140c;
+  --gold: #b48341;
+  --gold-light: #d7ad6b;
+  --gold-dark: #82561d;
+  --border: rgba(180, 131, 65, 0.28);
 }
 
-body[data-webtheme="terracotta"] .xmas-ribbon {
-  background: linear-gradient(90deg, #4b2117, #b8563c, #4b2117);
-}
+body[data-webtheme="obsidian"] .xmas-ribbon { background: #1f1b16; border-bottom-color: rgba(212, 161, 87, 0.35); }
+body[data-webtheme="emerald"] .xmas-ribbon { background: linear-gradient(90deg, #0d261e, #1a5440, #0d261e); }
+body[data-webtheme="navy"] .xmas-ribbon { background: linear-gradient(90deg, #0b1629, #1f3c73, #0b1629); }
+body[data-webtheme="burgundy"] .xmas-ribbon { background: linear-gradient(90deg, #210c13, #5c1e2e, #210c13); }
+body[data-webtheme="plum"] .xmas-ribbon { background: linear-gradient(90deg, #1b0f24, #4c2763, #1b0f24); }
+body[data-webtheme="terracotta"] .xmas-ribbon { background: linear-gradient(90deg, #4b2117, #b54d32, #4b2117); }
+body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, #2e2217, #6b4b26, #2e2217); }
 
 </style>
 </head>
-<body class="xmas-theme">
+<body class="xmas-theme theme-dark" data-webtheme="xmas">
   <!-- Temporary Christmas Snowfall Overlay -->
   <canvas id="xmasSnowCanvas" class="xmas-snow-canvas" aria-hidden="true"></canvas>
 
@@ -1715,12 +1788,14 @@ body[data-webtheme="terracotta"] .xmas-ribbon {
       <span>🎄 <strong>Merry Christmas!</strong> Festive Season Greeting from Dream Home Interior Kolkata</span>
       <div class="web-theme-bar" id="webThemeBar" role="group" aria-label="Website Color Themes">
         <span class="web-theme-label">Theme:</span>
-        <button type="button" class="wtheme-btn active" data-webtheme="xmas"><span class="wtheme-dot" style="background:#861b2a"></span>Xmas</button>
-        <button type="button" class="wtheme-btn" data-webtheme="classic"><span class="wtheme-dot" style="background:#b48341"></span>Royal Gold</button>
-        <button type="button" class="wtheme-btn" data-webtheme="emerald"><span class="wtheme-dot" style="background:#1f7356"></span>Emerald</button>
-        <button type="button" class="wtheme-btn" data-webtheme="navy"><span class="wtheme-dot" style="background:#264d8f"></span>Navy</button>
-        <button type="button" class="wtheme-btn" data-webtheme="terracotta"><span class="wtheme-dot" style="background:#b8563c"></span>Terracotta</button>
-        <button type="button" class="wtheme-btn" data-webtheme="obsidian"><span class="wtheme-dot" style="background:#1a1714"></span>Dark Luxury</button>
+        <button type="button" class="wtheme-btn active" data-webtheme="xmas"><span class="wtheme-dot" style="background:#163b2b"></span>Xmas Green</button>
+        <button type="button" class="wtheme-btn" data-webtheme="emerald"><span class="wtheme-dot" style="background:#1c3d32"></span>Emerald</button>
+        <button type="button" class="wtheme-btn" data-webtheme="navy"><span class="wtheme-dot" style="background:#1a2c4f"></span>Royal Navy</button>
+        <button type="button" class="wtheme-btn" data-webtheme="burgundy"><span class="wtheme-dot" style="background:#401c28"></span>Burgundy</button>
+        <button type="button" class="wtheme-btn" data-webtheme="plum"><span class="wtheme-dot" style="background:#362244"></span>Plum</button>
+        <button type="button" class="wtheme-btn" data-webtheme="obsidian"><span class="wtheme-dot" style="background:#1a1714"></span>Obsidian</button>
+        <button type="button" class="wtheme-btn" data-webtheme="terracotta"><span class="wtheme-dot" style="background:#b54d32"></span>Terracotta</button>
+        <button type="button" class="wtheme-btn" data-webtheme="classic"><span class="wtheme-dot" style="background:#b48341"></span>Champagne</button>
       </div>
       <button type="button" class="xmas-toggle-btn" id="btnXmasToggle">❄ Snow: ON</button>
     </div>
@@ -4635,13 +4710,15 @@ const xmasSnowCanvas = document.getElementById("xmasSnowCanvas");
 let xmasEnabled = true;
 
 function applyWebTemplateTheme(themeName) {
-  const valid = ["xmas", "classic", "emerald", "navy", "terracotta", "obsidian"];
+  const valid = ["xmas", "emerald", "navy", "burgundy", "plum", "obsidian", "terracotta", "classic"];
+  const darkThemes = new Set(["xmas", "emerald", "navy", "burgundy", "plum", "obsidian"]);
   const chosen = valid.includes(themeName) ? themeName : "xmas";
   const isXmas = chosen === "xmas";
   xmasEnabled = isXmas;
 
   document.body.dataset.webtheme = chosen;
   document.body.classList.toggle("xmas-theme", isXmas);
+  document.body.classList.toggle("theme-dark", darkThemes.has(chosen));
   if (typeof studio3D !== "undefined" && studio3D.setChristmasMode) {
     studio3D.setChristmasMode(isXmas);
   }
