@@ -1786,18 +1786,7 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
 
   <header class="site-nav">
     <div class="xmas-ribbon" id="xmasRibbon">
-      <span>🎄 <strong>Merry Christmas!</strong> Festive Season Greeting from Dream Home Interior Kolkata</span>
-      <div class="web-theme-bar" id="webThemeBar" role="group" aria-label="Website Color Themes">
-        <span class="web-theme-label">Theme:</span>
-        <button type="button" class="wtheme-btn active" data-webtheme="xmas"><span class="wtheme-dot" style="background:#163b2b"></span>Xmas Green</button>
-        <button type="button" class="wtheme-btn" data-webtheme="emerald"><span class="wtheme-dot" style="background:#1c3d32"></span>Emerald</button>
-        <button type="button" class="wtheme-btn" data-webtheme="navy"><span class="wtheme-dot" style="background:#1a2c4f"></span>Royal Navy</button>
-        <button type="button" class="wtheme-btn" data-webtheme="burgundy"><span class="wtheme-dot" style="background:#401c28"></span>Burgundy</button>
-        <button type="button" class="wtheme-btn" data-webtheme="plum"><span class="wtheme-dot" style="background:#362244"></span>Plum</button>
-        <button type="button" class="wtheme-btn" data-webtheme="obsidian"><span class="wtheme-dot" style="background:#1a1714"></span>Obsidian</button>
-        <button type="button" class="wtheme-btn" data-webtheme="terracotta"><span class="wtheme-dot" style="background:#b54d32"></span>Terracotta</button>
-        <button type="button" class="wtheme-btn" data-webtheme="classic"><span class="wtheme-dot" style="background:#b48341"></span>Champagne</button>
-      </div>
+      <span>🎄 <strong>Merry Christmas!</strong> Festive Season Greeting from Dream Home Interior Kolkata • Year-End 3D Consultations Open</span>
       <button type="button" class="xmas-toggle-btn" id="btnXmasToggle">❄ Snow: ON</button>
     </div>
     <div class="container nav-inner">
@@ -4703,7 +4692,7 @@ if (btnCloseToast && regSuccessToast) {
   btnCloseToast.addEventListener("click", () => regSuccessToast.classList.remove("show"));
 }
 
-// Website Multi-Color Template Switcher + Temporary Christmas Theme Toggle
+// Temporary Christmas Theme + Light Snowfall Toggle (on Deep Evergreen Background)
 const XMAS_STORAGE_KEY = "dhXmasTheme_v2";
 const WEB_THEME_KEY = "dhWebTemplateTheme_v2";
 const btnXmasToggle = document.getElementById("btnXmasToggle");
@@ -4711,23 +4700,18 @@ const xmasSnowCanvas = document.getElementById("xmasSnowCanvas");
 let xmasEnabled = true;
 
 function applyWebTemplateTheme(themeName) {
-  const valid = ["xmas", "emerald", "navy", "burgundy", "plum", "obsidian", "terracotta", "classic"];
-  const darkThemes = new Set(["xmas", "emerald", "navy", "burgundy", "plum", "obsidian"]);
-  const chosen = valid.includes(themeName) ? themeName : "xmas";
+  const chosen = themeName === "emerald" ? "emerald" : "xmas";
   const isXmas = chosen === "xmas";
   xmasEnabled = isXmas;
 
   document.body.dataset.webtheme = chosen;
   document.body.classList.toggle("xmas-theme", isXmas);
-  document.body.classList.toggle("theme-dark", darkThemes.has(chosen));
+  document.body.classList.add("theme-dark");
   if (typeof studio3D !== "undefined" && studio3D.setChristmasMode) {
     studio3D.setChristmasMode(isXmas);
   }
-  document.querySelectorAll("#webThemeBar .wtheme-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.webtheme === chosen);
-  });
   if (btnXmasToggle) {
-    btnXmasToggle.textContent = isXmas ? "❄ Snow: ON" : "🎄 Back to Xmas";
+    btnXmasToggle.textContent = isXmas ? "❄ Snow: ON" : "🎄 Snow: OFF";
   }
   try {
     localStorage.setItem(WEB_THEME_KEY, chosen);
@@ -4741,14 +4725,10 @@ function applyChristmasTheme(enabled) {
 
 try {
   const savedWeb = localStorage.getItem(WEB_THEME_KEY);
-  applyWebTemplateTheme(savedWeb || "xmas");
+  applyWebTemplateTheme(savedWeb === "emerald" ? "emerald" : "xmas");
 } catch (err) {
   applyWebTemplateTheme("xmas");
 }
-
-document.querySelectorAll("#webThemeBar .wtheme-btn").forEach((btn) => {
-  btn.addEventListener("click", () => applyWebTemplateTheme(btn.dataset.webtheme));
-});
 
 if (btnXmasToggle) {
   btnXmasToggle.addEventListener("click", () => applyWebTemplateTheme(xmasEnabled ? "emerald" : "xmas"));
