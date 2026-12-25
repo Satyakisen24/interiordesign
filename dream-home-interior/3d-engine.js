@@ -18,6 +18,7 @@ class Interior3DStudio {
     this.autoRotate = true;
     this.showDimensions = false;
     this.showCeiling = true;
+    this.christmasTheme = true;
     this.wallMode = "cutaway"; // "cutaway" | "low" | "full"
 
     // Active configuration & per-room customization
@@ -198,6 +199,10 @@ class Interior3DStudio {
     if (["cutaway", "low", "full"].includes(mode)) {
       this.wallMode = mode;
     }
+  }
+
+  setChristmasMode(enabled) {
+    this.christmasTheme = Boolean(enabled);
   }
 
   resetRoomOverrides() {
@@ -570,6 +575,10 @@ class Interior3DStudio {
         this._addBox(faces, -2.18, 1.48, -1.7, 0.46, 0.35, 0.46, "#6f8c60", { layer: 3 });
       }
 
+      if (this.christmasTheme) {
+        this._addChristmasTree(faces, 2.08, -1.68);
+      }
+
       if (this.furniture.chandelier) {
         this._addBox(faces, 0.2, 2.45, 0.15, 0.04, 0.85, 0.04, "#b8955a", { layer: 4 });
         this._addBox(faces, 0.2, 2.02, 0.15, 0.88, 0.12, 0.88, light.tint, { layer: 4, emissive: true });
@@ -836,6 +845,19 @@ class Interior3DStudio {
     }
 
     return { faces, hotspots };
+  }
+
+  _addChristmasTree(faces, cx, cz) {
+    // Festive tiered pine tree with warm lights & golden star topper (temporary holiday mode)
+    this._addShadow(faces, cx, cz, 0.78, 0.78);
+    this._addBox(faces, cx, 0.16, cz, 0.32, 0.28, 0.32, "#8f1d2c", { layer: 2 });
+    this._addBox(faces, cx, 0.52, cz, 0.76, 0.44, 0.76, "#1a4d33", { layer: 3 });
+    this._addBox(faces, cx, 0.92, cz, 0.58, 0.42, 0.58, "#1f5c3d", { layer: 3 });
+    this._addBox(faces, cx, 1.28, cz, 0.38, 0.38, 0.38, "#256e49", { layer: 3 });
+    // Glowing golden star & festive ornaments
+    this._addBox(faces, cx, 1.56, cz, 0.16, 0.16, 0.16, "#ffd875", { layer: 4, emissive: true });
+    this._addBox(faces, cx - 0.26, 0.62, cz + 0.32, 0.08, 0.08, 0.08, "#d42c3b", { layer: 4 });
+    this._addBox(faces, cx + 0.22, 0.98, cz + 0.24, 0.08, 0.08, 0.08, "#ffe28a", { layer: 4, emissive: true });
   }
 
   _addRoomFloor(faces, cx, cz, w, d, roomId, marble = true) {

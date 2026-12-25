@@ -548,3 +548,74 @@ const btnCloseToast = document.getElementById("btnCloseToast");
 if (btnCloseToast && regSuccessToast) {
   btnCloseToast.addEventListener("click", () => regSuccessToast.classList.remove("show"));
 }
+
+// Temporary Christmas Theme + Light Snowfall Toggle
+const XMAS_STORAGE_KEY = "dhXmasTheme_v1";
+const btnXmasToggle = document.getElementById("btnXmasToggle");
+const xmasSnowCanvas = document.getElementById("xmasSnowCanvas");
+let xmasEnabled = true;
+
+function applyChristmasTheme(enabled) {
+  xmasEnabled = Boolean(enabled);
+  document.body.classList.toggle("xmas-theme", xmasEnabled);
+  if (typeof studio3D !== "undefined" && studio3D.setChristmasMode) {
+    studio3D.setChristmasMode(xmasEnabled);
+  }
+  if (btnXmasToggle) {
+    btnXmasToggle.textContent = xmasEnabled ? "❄ Christmas Theme: ON" : "🎄 Enable Christmas Theme";
+  }
+  try {
+    localStorage.setItem(XMAS_STORAGE_KEY, xmasEnabled ? "1" : "0");
+  } catch (err) {}
+}
+
+try {
+  const savedXmas = localStorage.getItem(XMAS_STORAGE_KEY);
+  if (savedXmas === "0") applyChristmasTheme(false);
+  else applyChristmasTheme(true);
+} catch (err) {
+  applyChristmasTheme(true);
+}
+
+if (btnXmasToggle) {
+  btnXmasToggle.addEventListener("click", () => applyChristmasTheme(!xmasEnabled));
+}
+
+if (xmasSnowCanvas) {
+  const sCtx = xmasSnowCanvas.getContext("2d");
+  const flakes = Array.from({ length: 44 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.5 + Math.random() * 2.4,
+    speed: 0.4 + Math.random() * 0.85,
+    drift: (Math.random() - 0.5) * 0.4
+  }));
+
+  function resizeSnow() {
+    xmasSnowCanvas.width = window.innerWidth;
+    xmasSnowCanvas.height = window.innerHeight;
+  }
+  resizeSnow();
+  window.addEventListener("resize", resizeSnow);
+
+  function tickSnow() {
+    if (xmasEnabled && sCtx) {
+      const w = xmasSnowCanvas.width;
+      const h = xmasSnowCanvas.height;
+      sCtx.clearRect(0, 0, w, h);
+      sCtx.fillStyle = "rgba(255, 250, 244, 0.72)";
+      for (const f of flakes) {
+        f.y += f.speed / Math.max(400, h);
+        f.x += f.drift / Math.max(600, w);
+        if (f.y > 1) { f.y = -0.02; f.x = Math.random(); }
+        if (f.x < 0) f.x = 1;
+        if (f.x > 1) f.x = 0;
+        sCtx.beginPath();
+        sCtx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+    }
+    requestAnimationFrame(tickSnow);
+  }
+  tickSnow();
+}

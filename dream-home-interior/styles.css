@@ -1448,3 +1448,78 @@ header, main, footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Temporary Christmas Theme Layer (remove class "xmas-theme" on <body> after holidays) */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9500;
+  display: none;
+}
+
+body.xmas-theme .xmas-snow-canvas {
+  display: block;
+}
+
+.xmas-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 1rem;
+  padding: 0.42rem 1rem;
+  background: #231e19;
+  color: rgba(248, 243, 234, 0.86);
+  font-size: 0.76rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(215, 173, 107, 0.25);
+}
+
+body.xmas-theme .xmas-ribbon {
+  background: linear-gradient(90deg, #163b2b 0%, #861b2a 50%, #163b2b 100%);
+  color: #fdf7ec;
+  border-bottom: 2px dotted rgba(255, 224, 140, 0.7);
+}
+
+.xmas-toggle-btn {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 230, 168, 0.55);
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffe5a3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.xmas-theme {
+  --gold: #a52432;
+  --gold-dark: #7d1522;
+  --gold-light: #ebbf6e;
+  --border: rgba(22, 61, 45, 0.22);
+}
+
+body.xmas-theme .studio-3d-shell {
+  border-color: rgba(235, 191, 110, 0.55);
+  box-shadow: 0 24px 55px rgba(22, 61, 45, 0.22), 0 0 28px rgba(165, 36, 50, 0.14);
+}
+
+body.xmas-theme .bengali-pill {
+  background: rgba(22, 61, 45, 0.1);
+  border-color: rgba(22, 61, 45, 0.25);
+  color: #163b2b;
+}
+
+body.xmas-theme .reg-modal-card {
+  border-top: 5px solid #861b2a;
+  box-shadow: 0 32px 72px rgba(12, 34, 24, 0.48);
+}
+
+body.xmas-theme .btn-gold {
+  background: linear-gradient(135deg, #981e2d, #194734);
+  color: #fff8ec;
+  border-color: transparent;
+}
