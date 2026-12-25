@@ -1,0 +1,14 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/reamhon7/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f index.html .nojekyll $DEPLOYPATH
+    - /bin/cp -Rf dream-home-interior $DEPLOYPATH
+    - /bin/cp -Rf unit2-floorplan-3d $DEPLOYPATH
+    - /bin/cp -Rf deka-1to3-floor-3d $DEPLOYPATH
+    - /bin/cp -Rf deka-front-elevation-3d $DEPLOYPATH
+    - /bin/cp -Rf apartment-interior-3d $DEPLOYPATH
+    - /bin/cp -Rf atelier-lumiere $DEPLOYPATH
+    - /bin/cp -Rf forma-studio $DEPLOYPATH
+    - /bin/cp -Rf client-package $DEPLOYPATH
