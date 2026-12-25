@@ -108,7 +108,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 246, 239, 0.92);
+  background: var(--nav-bg, rgba(250, 246, 239, 0.92));
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -207,13 +207,13 @@ h3 {
 
 .btn-outline {
   border-color: var(--border);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--btn-outline-bg, rgba(255, 255, 255, 0.7));
   color: var(--ink);
 }
 
 .btn-outline:hover {
   border-color: var(--gold);
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .mobile-menu-btn {
@@ -227,7 +227,7 @@ h3 {
 
 /* Hero + 3D Studio Flagship */
 .hero-3d {
-  background: radial-gradient(circle at top right, #f6ead6 0%, var(--bg) 52%);
+  background: radial-gradient(circle at top right, var(--hero-glow, #f6ead6) 0%, var(--bg) 52%);
   border-bottom: 1px solid var(--border);
   padding-block: clamp(2rem, 4vw, 3.5rem);
 }
@@ -253,7 +253,7 @@ h3 {
 
 .hero-copy h1 {
   font-size: clamp(2.5rem, 4.4vw, 3.9rem);
-  color: var(--dark);
+  color: var(--heading, var(--dark));
   margin-bottom: 1rem;
 }
 
@@ -1534,6 +1534,171 @@ body.xmas-theme .btn-gold {
   border-color: transparent;
 }
 
+/* Website Template Color Theme Switcher (6 Curated Themes) */
+.web-theme-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.web-theme-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-right: 0.15rem;
+}
+
+.wtheme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.24);
+  color: #f8f2e7;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.wtheme-btn:hover {
+  transform: translateY(-1px);
+  border-color: #ffe5a3;
+}
+
+.wtheme-btn.active {
+  background: #f8f2e7;
+  color: #1b1714;
+  border-color: #f8f2e7;
+}
+
+.wtheme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+body[data-webtheme="classic"] {
+  --bg: #faf6ef;
+  --bg-warm: #f2eadf;
+  --surface: #ffffff;
+  --nav-bg: rgba(250, 246, 239, 0.92);
+  --hero-glow: #f6ead6;
+  --gold: #b48341;
+  --gold-light: #d7ad6b;
+  --gold-dark: #8c6128;
+}
+
+body[data-webtheme="emerald"] {
+  --bg: #f3f8f4;
+  --bg-warm: #e4efe6;
+  --surface: #ffffff;
+  --nav-bg: rgba(243, 248, 244, 0.93);
+  --hero-glow: #d8ecde;
+  --ink: #16261f;
+  --ink-soft: #435c50;
+  --heading: #103226;
+  --gold: #1f7356;
+  --gold-light: #7cc5a6;
+  --gold-dark: #14523d;
+  --border: rgba(31, 115, 86, 0.24);
+}
+
+body[data-webtheme="navy"] {
+  --bg: #f4f6fb;
+  --bg-warm: #e6ebf5;
+  --surface: #ffffff;
+  --nav-bg: rgba(244, 246, 251, 0.93);
+  --hero-glow: #dce5f7;
+  --ink: #162033;
+  --ink-soft: #4b5873;
+  --heading: #101f3d;
+  --gold: #264d8f;
+  --gold-light: #d4aa5d;
+  --gold-dark: #173466;
+  --border: rgba(38, 77, 143, 0.22);
+}
+
+body[data-webtheme="terracotta"] {
+  --bg: #fbf4ef;
+  --bg-warm: #f3e4da;
+  --surface: #ffffff;
+  --nav-bg: rgba(251, 244, 239, 0.93);
+  --hero-glow: #f5ddd0;
+  --ink: #2c1b16;
+  --ink-soft: #6e4e44;
+  --heading: #3d1d14;
+  --gold: #b8563c;
+  --gold-light: #e2a287;
+  --gold-dark: #8c3923;
+  --border: rgba(184, 86, 60, 0.24);
+}
+
+body[data-webtheme="obsidian"] {
+  --bg: #12100e;
+  --bg-warm: #1a1714;
+  --surface: #211d19;
+  --nav-bg: rgba(18, 16, 14, 0.92);
+  --hero-glow: #2e2418;
+  --btn-outline-bg: rgba(255, 255, 255, 0.08);
+  --ink: #f4ede3;
+  --ink-soft: #bfb4a4;
+  --heading: #f8efe1;
+  --gold: #d4a157;
+  --gold-light: #f0ca86;
+  --gold-dark: #e6ba74;
+  --border: rgba(212, 161, 87, 0.28);
+  --border-dark: rgba(244, 237, 227, 0.16);
+}
+
+body[data-webtheme="obsidian"] .site-watermark img {
+  mix-blend-mode: screen;
+  filter: invert(0.92) sepia(0.28);
+  opacity: 0.055;
+}
+
+body[data-webtheme="obsidian"] .reg-modal-card,
+body[data-webtheme="obsidian"] .panel-card,
+body[data-webtheme="obsidian"] .team-card,
+body[data-webtheme="obsidian"] .card-3d,
+body[data-webtheme="obsidian"] .quality-tile,
+body[data-webtheme="obsidian"] .clause-item {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body[data-webtheme="obsidian"] .field input,
+body[data-webtheme="obsidian"] .field select,
+body[data-webtheme="obsidian"] .field textarea {
+  background: #141210;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+body[data-webtheme="obsidian"] .xmas-ribbon {
+  background: #1f1b16;
+  border-bottom-color: rgba(212, 161, 87, 0.35);
+}
+
+body[data-webtheme="emerald"] .xmas-ribbon {
+  background: linear-gradient(90deg, #103226, #1f7356, #103226);
+}
+
+body[data-webtheme="navy"] .xmas-ribbon {
+  background: linear-gradient(90deg, #101f3d, #264d8f, #101f3d);
+}
+
+body[data-webtheme="terracotta"] .xmas-ribbon {
+  background: linear-gradient(90deg, #4b2117, #b8563c, #4b2117);
+}
+
 </style>
 </head>
 <body class="xmas-theme">
@@ -1547,8 +1712,17 @@ body.xmas-theme .btn-gold {
 
   <header class="site-nav">
     <div class="xmas-ribbon" id="xmasRibbon">
-      <span>🎄 <strong>Merry Christmas!</strong> Festive Season Greeting from Dream Home Interior Kolkata • Complimentary Holiday 3D Consultations</span>
-      <button type="button" class="xmas-toggle-btn" id="btnXmasToggle">❄ Christmas Theme: ON</button>
+      <span>🎄 <strong>Merry Christmas!</strong> Festive Season Greeting from Dream Home Interior Kolkata</span>
+      <div class="web-theme-bar" id="webThemeBar" role="group" aria-label="Website Color Themes">
+        <span class="web-theme-label">Theme:</span>
+        <button type="button" class="wtheme-btn active" data-webtheme="xmas"><span class="wtheme-dot" style="background:#861b2a"></span>Xmas</button>
+        <button type="button" class="wtheme-btn" data-webtheme="classic"><span class="wtheme-dot" style="background:#b48341"></span>Royal Gold</button>
+        <button type="button" class="wtheme-btn" data-webtheme="emerald"><span class="wtheme-dot" style="background:#1f7356"></span>Emerald</button>
+        <button type="button" class="wtheme-btn" data-webtheme="navy"><span class="wtheme-dot" style="background:#264d8f"></span>Navy</button>
+        <button type="button" class="wtheme-btn" data-webtheme="terracotta"><span class="wtheme-dot" style="background:#b8563c"></span>Terracotta</button>
+        <button type="button" class="wtheme-btn" data-webtheme="obsidian"><span class="wtheme-dot" style="background:#1a1714"></span>Dark Luxury</button>
+      </div>
+      <button type="button" class="xmas-toggle-btn" id="btnXmasToggle">❄ Snow: ON</button>
     </div>
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup">
@@ -4453,36 +4627,56 @@ if (btnCloseToast && regSuccessToast) {
   btnCloseToast.addEventListener("click", () => regSuccessToast.classList.remove("show"));
 }
 
-// Temporary Christmas Theme + Light Snowfall Toggle
+// Website Multi-Color Template Switcher + Temporary Christmas Theme Toggle
 const XMAS_STORAGE_KEY = "dhXmasTheme_v1";
+const WEB_THEME_KEY = "dhWebTemplateTheme_v1";
 const btnXmasToggle = document.getElementById("btnXmasToggle");
 const xmasSnowCanvas = document.getElementById("xmasSnowCanvas");
 let xmasEnabled = true;
 
-function applyChristmasTheme(enabled) {
-  xmasEnabled = Boolean(enabled);
-  document.body.classList.toggle("xmas-theme", xmasEnabled);
+function applyWebTemplateTheme(themeName) {
+  const valid = ["xmas", "classic", "emerald", "navy", "terracotta", "obsidian"];
+  const chosen = valid.includes(themeName) ? themeName : "xmas";
+  const isXmas = chosen === "xmas";
+  xmasEnabled = isXmas;
+
+  document.body.dataset.webtheme = chosen;
+  document.body.classList.toggle("xmas-theme", isXmas);
   if (typeof studio3D !== "undefined" && studio3D.setChristmasMode) {
-    studio3D.setChristmasMode(xmasEnabled);
+    studio3D.setChristmasMode(isXmas);
   }
+  document.querySelectorAll("#webThemeBar .wtheme-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.webtheme === chosen);
+  });
   if (btnXmasToggle) {
-    btnXmasToggle.textContent = xmasEnabled ? "❄ Christmas Theme: ON" : "🎄 Enable Christmas Theme";
+    btnXmasToggle.textContent = isXmas ? "❄ Snow: ON" : "🎄 Back to Xmas";
   }
   try {
-    localStorage.setItem(XMAS_STORAGE_KEY, xmasEnabled ? "1" : "0");
+    localStorage.setItem(WEB_THEME_KEY, chosen);
+    localStorage.setItem(XMAS_STORAGE_KEY, isXmas ? "1" : "0");
   } catch (err) {}
 }
 
-try {
-  const savedXmas = localStorage.getItem(XMAS_STORAGE_KEY);
-  if (savedXmas === "0") applyChristmasTheme(false);
-  else applyChristmasTheme(true);
-} catch (err) {
-  applyChristmasTheme(true);
+function applyChristmasTheme(enabled) {
+  applyWebTemplateTheme(enabled ? "xmas" : "classic");
 }
 
+try {
+  const savedWeb = localStorage.getItem(WEB_THEME_KEY);
+  const savedXmas = localStorage.getItem(XMAS_STORAGE_KEY);
+  if (savedWeb) applyWebTemplateTheme(savedWeb);
+  else if (savedXmas === "0") applyWebTemplateTheme("classic");
+  else applyWebTemplateTheme("xmas");
+} catch (err) {
+  applyWebTemplateTheme("xmas");
+}
+
+document.querySelectorAll("#webThemeBar .wtheme-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyWebTemplateTheme(btn.dataset.webtheme));
+});
+
 if (btnXmasToggle) {
-  btnXmasToggle.addEventListener("click", () => applyChristmasTheme(!xmasEnabled));
+  btnXmasToggle.addEventListener("click", () => applyWebTemplateTheme(xmasEnabled ? "classic" : "xmas"));
 }
 
 if (xmasSnowCanvas) {
