@@ -9,20 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --bg: #0f261c;
-  --bg-warm: #163327;
-  --surface: #1b3d2f;
-  --dark: #091811;
-  --dark-2: #12291f;
-  --ink: #f7f0e4;
-  --ink-soft: #cad9cf;
-  --heading: #fff5e1;
-  --gold: #c92a3d;
-  --gold-light: #f0c975;
-  --gold-dark: #f0c975;
-  --border: rgba(240, 201, 117, 0.28);
+  --bg: #f8f5ef;
+  --bg-warm: #f0e9dc;
+  --surface: #ffffff;
+  --dark: #1c1814;
+  --dark-2: #28211b;
+  --nav-bg: rgba(248, 245, 239, 0.94);
+  --hero-glow: #f5e8d0;
+  --btn-outline-bg: rgba(255, 255, 255, 0.85);
+  --ink: #1e1a17;
+  --ink-soft: #5c5248;
+  --heading: #191511;
+  --gold: #a97a3a;
+  --gold-light: #e2b870;
+  --gold-dark: #7d5721;
+  --border: rgba(169, 122, 58, 0.24);
   --border-dark: rgba(255, 245, 225, 0.16);
-  --shadow-3d: 0 24px 55px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(240, 201, 117, 0.12);
+  --shadow-3d: 0 24px 55px rgba(28, 24, 20, 0.14), 0 4px 12px rgba(169, 122, 58, 0.12);
   --radius: 16px;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -136,7 +139,7 @@ h3 {
   object-fit: contain;
   border: none;
   background: transparent;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  filter: contrast(1.18) brightness(0.84);
 }
 
 .brand-text strong {
@@ -1406,8 +1409,9 @@ body.reg-locked > footer {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   border-radius: 0;
-  opacity: 0.08;
+  opacity: 0.06;
   mix-blend-mode: normal;
+  filter: contrast(1.1) brightness(0.88);
 }
 
 header, main, footer {
@@ -1641,7 +1645,7 @@ header, main, footer {
   }
 }
 
-/* Temporary Christmas Theme Layer (remove class "xmas-theme" on <body> after holidays) */
+/* New Year 2027 Celebration Layer on Ivory Luxury Palette */
 .xmas-snow-canvas {
   position: fixed;
   inset: 0;
@@ -1652,6 +1656,7 @@ header, main, footer {
   display: none;
 }
 
+body.ny2027-theme .xmas-snow-canvas,
 body.xmas-theme .xmas-snow-canvas {
   display: block;
 }
@@ -1662,58 +1667,28 @@ body.xmas-theme .xmas-snow-canvas {
   align-items: center;
   justify-content: center;
   gap: 0.45rem 1rem;
-  padding: 0.42rem 1rem;
-  background: #231e19;
-  color: rgba(248, 243, 234, 0.86);
+  padding: 0.44rem 1rem;
+  background: linear-gradient(90deg, #241c14 0%, #6b4b22 50%, #241c14 100%);
+  color: #fdf7ec;
   font-size: 0.76rem;
   text-align: center;
-  border-bottom: 1px solid rgba(215, 173, 107, 0.25);
+  border-bottom: 1px solid rgba(226, 184, 112, 0.45);
 }
 
-body.xmas-theme .xmas-ribbon {
-  background: linear-gradient(90deg, #163b2b 0%, #861b2a 50%, #163b2b 100%);
+body.ny2027-theme .xmas-ribbon {
+  background: linear-gradient(90deg, #241c14 0%, #6b4b22 50%, #241c14 100%);
   color: #fdf7ec;
-  border-bottom: 2px dotted rgba(255, 224, 140, 0.7);
+  border-bottom: 2px solid rgba(226, 184, 112, 0.55);
 }
 
-.xmas-toggle-btn {
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 230, 168, 0.55);
-  background: rgba(0, 0, 0, 0.25);
-  color: #ffe5a3;
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
+body.ny2027-theme .reg-modal-card {
+  border-top: 5px solid #a97a3a;
+  box-shadow: 0 32px 72px rgba(28, 24, 20, 0.32);
 }
 
-body.xmas-theme {
-  --gold: #a52432;
-  --gold-dark: #7d1522;
-  --gold-light: #ebbf6e;
-  --border: rgba(22, 61, 45, 0.22);
-}
-
-body.xmas-theme .studio-3d-shell {
-  border-color: rgba(235, 191, 110, 0.55);
-  box-shadow: 0 24px 55px rgba(22, 61, 45, 0.22), 0 0 28px rgba(165, 36, 50, 0.14);
-}
-
-body.xmas-theme .bengali-pill {
-  background: rgba(22, 61, 45, 0.1);
-  border-color: rgba(22, 61, 45, 0.25);
-  color: #163b2b;
-}
-
-body.xmas-theme .reg-modal-card {
-  border-top: 5px solid #861b2a;
-  box-shadow: 0 32px 72px rgba(12, 34, 24, 0.48);
-}
-
-body.xmas-theme .btn-gold {
-  background: linear-gradient(135deg, #981e2d, #194734);
-  color: #fff8ec;
-  border-color: transparent;
+body.ny2027-theme .studio-3d-shell {
+  border-color: rgba(215, 173, 107, 0.45);
+  box-shadow: 0 24px 55px rgba(28, 24, 20, 0.18), 0 0 24px rgba(169, 122, 58, 0.14);
 }
 
 /* Website Template Color Theme Switcher (6 Curated Themes) */
@@ -1797,6 +1772,25 @@ body.theme-dark .fee-tag.free {
 body.theme-dark .status-msg {
   background: rgba(44, 138, 75, 0.25);
   color: #b7f5ca;
+}
+
+body[data-webtheme="ivory"] {
+  --bg: #f8f5ef;
+  --bg-warm: #f0e9dc;
+  --surface: #ffffff;
+  --dark: #1c1814;
+  --dark-2: #28211b;
+  --nav-bg: rgba(248, 245, 239, 0.94);
+  --hero-glow: #f5e8d0;
+  --btn-outline-bg: rgba(255, 255, 255, 0.85);
+  --ink: #1e1a17;
+  --ink-soft: #5c5248;
+  --heading: #191511;
+  --gold: #a97a3a;
+  --gold-light: #e2b870;
+  --gold-dark: #7d5721;
+  --border: rgba(169, 122, 58, 0.24);
+  --border-dark: rgba(255, 245, 225, 0.16);
 }
 
 body[data-webtheme="xmas"] {
@@ -1955,8 +1949,8 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
 
 </style>
 </head>
-<body class="xmas-theme theme-dark" data-webtheme="xmas">
-  <!-- Temporary Christmas Snowfall Overlay -->
+<body class="ny2027-theme" data-webtheme="ivory">
+  <!-- New Year 2027 Champagne Gold Sparkles Overlay -->
   <canvas id="xmasSnowCanvas" class="xmas-snow-canvas" aria-hidden="true"></canvas>
 
   <!-- Subtle Logo Watermark Across Website -->
@@ -1966,7 +1960,7 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
 
   <header class="site-nav">
     <div class="xmas-ribbon" id="xmasRibbon">
-      <span>🎄 <strong>Merry Christmas!</strong> Festive Season Greeting from Dream Home Interior Kolkata • Year-End 3D Consultations Open</span>
+      <span>✨ <strong>Happy New Year 2027!</strong> Welcoming 2027 with Dream Home Interior Kolkata • New Year 3D Consultations Open</span>
     </div>
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup">
@@ -2001,7 +1995,7 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
     <section class="hero-3d" id="studio-3d">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="bengali-pill">🎄 Season’s Greetings • আপনার বাড়ি হোক আপনার মতন - সুন্দর</span>
+          <span class="bengali-pill">✨ Welcoming New Year 2027 • আপনার বাড়ি হোক আপনার মতন - সুন্দর</span>
           <span class="eyebrow">Kolkata’s Interactive 3D Interior Studio</span>
           <h1>Designing space you’ll <em>love coming home to.</em></h1>
           <p class="hero-sub">
@@ -2827,7 +2821,7 @@ class Interior3DStudio {
     this.autoRotate = true;
     this.showDimensions = false;
     this.showCeiling = true;
-    this.christmasTheme = true;
+    this.christmasTheme = false;
     this.wallMode = "cutaway"; // "cutaway" | "low" | "full"
 
     // Active configuration & per-room customization
@@ -4985,77 +4979,70 @@ if (btnCloseToast && regSuccessToast) {
   btnCloseToast.addEventListener("click", () => regSuccessToast.classList.remove("show"));
 }
 
-// Temporary Christmas Theme + Light Snowfall Toggle (on Deep Evergreen Background)
-const XMAS_STORAGE_KEY = "dhXmasTheme_v2";
-const WEB_THEME_KEY = "dhWebTemplateTheme_v2";
+// New Year 2027 Champagne Gold Celebration Theme (Ivory Background)
+const WEB_THEME_KEY = "dhWebTemplateTheme_v3";
 const xmasSnowCanvas = document.getElementById("xmasSnowCanvas");
-let xmasEnabled = true;
+let celebrationEnabled = true;
 
 function applyWebTemplateTheme(themeName) {
-  const chosen = themeName === "emerald" ? "emerald" : "xmas";
-  const isXmas = chosen === "xmas";
-  xmasEnabled = isXmas;
+  const chosen = themeName === "ivory" || !themeName ? "ivory" : themeName;
+  celebrationEnabled = true;
 
   document.body.dataset.webtheme = chosen;
-  document.body.classList.toggle("xmas-theme", isXmas);
-  document.body.classList.add("theme-dark");
+  document.body.classList.remove("xmas-theme", "theme-dark");
+  document.body.classList.add("ny2027-theme");
   if (typeof studio3D !== "undefined" && studio3D.setChristmasMode) {
-    studio3D.setChristmasMode(isXmas);
+    studio3D.setChristmasMode(false);
   }
   try {
     localStorage.setItem(WEB_THEME_KEY, chosen);
-    localStorage.setItem(XMAS_STORAGE_KEY, isXmas ? "1" : "0");
   } catch (err) {}
 }
 
-function applyChristmasTheme(enabled) {
-  applyWebTemplateTheme(enabled ? "xmas" : "emerald");
+function applyChristmasTheme() {
+  applyWebTemplateTheme("ivory");
 }
 
-try {
-  const savedWeb = localStorage.getItem(WEB_THEME_KEY);
-  applyWebTemplateTheme(savedWeb === "emerald" ? "emerald" : "xmas");
-} catch (err) {
-  applyWebTemplateTheme("xmas");
-}
+applyWebTemplateTheme("ivory");
 
 if (xmasSnowCanvas) {
   const sCtx = xmasSnowCanvas.getContext("2d");
-  const flakes = Array.from({ length: 44 }, () => ({
+  const sparkles = Array.from({ length: 42 }, (_, idx) => ({
     x: Math.random(),
     y: Math.random(),
-    r: 1.5 + Math.random() * 2.4,
-    speed: 0.4 + Math.random() * 0.85,
-    drift: (Math.random() - 0.5) * 0.4
+    r: 1.4 + Math.random() * 2.4,
+    speed: 0.35 + Math.random() * 0.75,
+    drift: (Math.random() - 0.5) * 0.35,
+    gold: idx % 2 === 0
   }));
 
-  function resizeSnow() {
+  function resizeSparkles() {
     xmasSnowCanvas.width = window.innerWidth;
     xmasSnowCanvas.height = window.innerHeight;
   }
-  resizeSnow();
-  window.addEventListener("resize", resizeSnow);
+  resizeSparkles();
+  window.addEventListener("resize", resizeSparkles);
 
-  function tickSnow() {
-    if (xmasEnabled && sCtx) {
+  function tickSparkles() {
+    if (celebrationEnabled && sCtx) {
       const w = xmasSnowCanvas.width;
       const h = xmasSnowCanvas.height;
       sCtx.clearRect(0, 0, w, h);
-      sCtx.fillStyle = "rgba(255, 250, 244, 0.72)";
-      for (const f of flakes) {
-        f.y += f.speed / Math.max(400, h);
+      for (const f of sparkles) {
+        f.y -= f.speed / Math.max(450, h);
         f.x += f.drift / Math.max(600, w);
-        if (f.y > 1) { f.y = -0.02; f.x = Math.random(); }
+        if (f.y < -0.02) { f.y = 1.02; f.x = Math.random(); }
         if (f.x < 0) f.x = 1;
         if (f.x > 1) f.x = 0;
+        sCtx.fillStyle = f.gold ? "rgba(182, 132, 52, 0.42)" : "rgba(224, 178, 92, 0.52)";
         sCtx.beginPath();
         sCtx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2);
         sCtx.fill();
       }
     }
-    requestAnimationFrame(tickSnow);
+    requestAnimationFrame(tickSparkles);
   }
-  tickSnow();
+  tickSparkles();
 }
 
 // Background Autoplay Music: Official YouTube IFrame (https://youtu.be/mvBLSJWk6HE) with Zero Buttons + Offline Fallback
