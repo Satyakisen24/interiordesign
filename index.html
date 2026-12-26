@@ -1436,6 +1436,66 @@ header, main, footer {
   font-size: 0.76rem;
 }
 
+/* Floating Sacred Ambient Music Player (Om Vani Pad Mein) */
+.dh-music-bar {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(12, 32, 23, 0.92);
+  border: 1px solid rgba(240, 201, 117, 0.42);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(8px);
+  color: #f8f2e7;
+}
+
+.dh-music-btn {
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 201, 117, 0.55);
+  background: linear-gradient(135deg, #c92a3d 0%, #194734 100%);
+  color: #fff8ec;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dh-music-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.dh-music-meta strong {
+  font-size: 0.76rem;
+  color: #f0c975;
+  white-space: nowrap;
+}
+
+.dh-music-meta span {
+  font-size: 0.65rem;
+  color: rgba(248, 242, 231, 0.78);
+  white-space: nowrap;
+}
+
+.dh-music-vol {
+  width: 62px;
+  accent-color: #f0c975;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .dh-music-vol {
+    display: none;
+  }
+}
+
 /* Auth Tabs inside Register / Login Modal */
 .auth-tabs {
   display: grid;
@@ -2668,6 +2728,16 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
       </div>
     </div>
   </footer>
+
+  <!-- Floating Ambient Music Player: Om Vani Pad Mein -->
+  <div class="dh-music-bar" id="dhMusicBar" aria-label="Om Vani Pad Mein Ambient Music">
+    <button type="button" class="dh-music-btn" id="btnMusicToggle" title="Play / Pause Om Vani Pad Mein">▶ Play</button>
+    <div class="dh-music-meta">
+      <strong>ॐ Om Vani Pad Mein</strong>
+      <span id="musicStatusText">Meditative Chant • Tap Play</span>
+    </div>
+    <input type="range" id="musicVolSlider" class="dh-music-vol" min="0" max="100" value="45" title="Music Volume" />
+  </div>
 
   <!-- Client Register & Login Popup Gate (Sends to Sandipan's WhatsApp & Logs Client In) -->
   <div class="reg-modal-backdrop active" id="regModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
@@ -5043,6 +5113,224 @@ if (xmasSnowCanvas) {
   }
   tickSnow();
 }
+
+// Serene Web Audio Meditative Mantra & Singing Bowl Engine ("Om Vani Pad Mein")
+(function initOmVaniMusic() {
+  const btnToggle = document.getElementById("btnMusicToggle");
+  const statusText = document.getElementById("musicStatusText");
+  const volSlider = document.getElementById("musicVolSlider");
+  const MUSIC_PREF_KEY = "dhOmVaniPaused_v1";
+
+  let ctx = null;
+  let masterGain = null;
+  let delayNode = null;
+  let droneNodes = [];
+  let isPlaying = false;
+  let cycleTimer = null;
+  let stepIdx = 0;
+
+  // 6 sacred meditative syllables ("Om — Va — Ni — Pad — Me — Hum")
+  const mantraCadence = [
+    { label: "ॐ Om", freq: 136.1, f1: 420, f2: 820, dur: 2.4 },
+    { label: "Va", freq: 162.8, f1: 680, f2: 1120, dur: 1.5 },
+    { label: "Ni", freq: 181.7, f1: 310, f2: 2050, dur: 1.4 },
+    { label: "Pad", freq: 204.15, f1: 640, f2: 1180, dur: 1.4 },
+    { label: "Me", freq: 181.7, f1: 460, f2: 1680, dur: 1.5 },
+    { label: "Mein (ॐ)", freq: 136.1, f1: 340, f2: 740, dur: 2.6 }
+  ];
+
+  function currentVol() {
+    const raw = volSlider ? Number(volSlider.value) : 45;
+    return Math.max(0, Math.min(1, raw / 100)) * 0.42;
+  }
+
+  function ensureContext() {
+    if (ctx) return ctx;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return null;
+    ctx = new AudioCtor();
+
+    masterGain = ctx.createGain();
+    masterGain.gain.value = currentVol();
+
+    delayNode = ctx.createDelay(1.0);
+    delayNode.delayTime.value = 0.42;
+    const fb = ctx.createGain();
+    fb.gain.value = 0.34;
+    const damp = ctx.createBiquadFilter();
+    damp.type = "lowpass";
+    damp.frequency.value = 1150;
+
+    delayNode.connect(damp);
+    damp.connect(fb);
+    fb.connect(delayNode);
+    delayNode.connect(masterGain);
+    masterGain.connect(ctx.destination);
+    return ctx;
+  }
+
+  function startDrone() {
+    if (!ctx || droneNodes.length) return;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 460;
+    const dGain = ctx.createGain();
+    dGain.gain.value = 0.22;
+    lp.connect(dGain);
+    dGain.connect(masterGain);
+    dGain.connect(delayNode);
+
+    [136.1, 204.15, 272.2].forEach((hz, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = idx === 0 ? "sine" : "triangle";
+      osc.frequency.value = hz;
+      const g = ctx.createGain();
+      g.gain.value = idx === 0 ? 0.52 : idx === 1 ? 0.24 : 0.14;
+      osc.connect(g);
+      g.connect(lp);
+      osc.start();
+      droneNodes.push({ osc, g });
+    });
+  }
+
+  function stopDrone() {
+    droneNodes.forEach(({ osc }) => {
+      try { osc.stop(); osc.disconnect(); } catch (err) {}
+    });
+    droneNodes = [];
+  }
+
+  function playTibetanBell(now) {
+    if (!ctx || !masterGain) return;
+    [544.4, 816.6].forEach((hz, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = hz;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.09 : 0.04, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+      osc.connect(g);
+      g.connect(masterGain);
+      g.connect(delayNode);
+      osc.start(now);
+      osc.stop(now + 3.5);
+    });
+  }
+
+  function scheduleNextSyllable() {
+    if (!isPlaying || !ctx) return;
+    const s = mantraCadence[stepIdx % mantraCadence.length];
+    const now = ctx.currentTime;
+
+    if (stepIdx % mantraCadence.length === 0) {
+      playTibetanBell(now);
+    }
+
+    // Warm vocal formant voice
+    const src1 = ctx.createOscillator();
+    const src2 = ctx.createOscillator();
+    src1.type = "sawtooth";
+    src2.type = "triangle";
+    src1.frequency.setValueAtTime(s.freq, now);
+    src2.frequency.setValueAtTime(s.freq * 1.003, now);
+
+    const f1 = ctx.createBiquadFilter();
+    f1.type = "bandpass";
+    f1.frequency.setValueAtTime(s.f1, now);
+    f1.Q.value = 3.2;
+
+    const f2 = ctx.createBiquadFilter();
+    f2.type = "bandpass";
+    f2.frequency.setValueAtTime(s.f2, now);
+    f2.Q.value = 4.2;
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(0.24, now + 0.65);
+    env.gain.linearRampToValueAtTime(0.18, now + s.dur * 0.65);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + s.dur);
+
+    src1.connect(f1);
+    src2.connect(f2);
+    f1.connect(env);
+    f2.connect(env);
+    env.connect(masterGain);
+    env.connect(delayNode);
+
+    src1.start(now);
+    src2.start(now);
+    src1.stop(now + s.dur + 0.05);
+    src2.stop(now + s.dur + 0.05);
+
+    if (statusText) statusText.textContent = `Chanting: ${s.label}`;
+    stepIdx += 1;
+    cycleTimer = window.setTimeout(scheduleNextSyllable, (s.dur - 0.18) * 1000);
+  }
+
+  function startMusic(fromUserGesture = false) {
+    const audio = ensureContext();
+    if (!audio) return;
+    if (audio.state === "suspended") {
+      audio.resume().catch(() => {});
+    }
+    if (isPlaying) return;
+    isPlaying = true;
+    startDrone();
+    scheduleNextSyllable();
+    if (btnToggle) btnToggle.textContent = "⏸ Pause";
+    if (fromUserGesture) {
+      try { localStorage.setItem(MUSIC_PREF_KEY, "0"); } catch (err) {}
+    }
+  }
+
+  function pauseMusic(fromUserGesture = true) {
+    isPlaying = false;
+    if (cycleTimer) {
+      clearTimeout(cycleTimer);
+      cycleTimer = null;
+    }
+    stopDrone();
+    if (btnToggle) btnToggle.textContent = "▶ Play";
+    if (statusText) statusText.textContent = "Paused • Tap Play";
+    if (fromUserGesture) {
+      try { localStorage.setItem(MUSIC_PREF_KEY, "1"); } catch (err) {}
+    }
+  }
+
+  if (btnToggle) {
+    btnToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) pauseMusic(true);
+      else startMusic(true);
+    });
+  }
+
+  if (volSlider) {
+    volSlider.addEventListener("input", () => {
+      if (masterGain && ctx) {
+        masterGain.gain.setTargetAtTime(currentVol(), ctx.currentTime, 0.05);
+      }
+    });
+  }
+
+  // Gently start ambient music on first interaction unless user explicitly paused it
+  let userPaused = false;
+  try {
+    userPaused = localStorage.getItem(MUSIC_PREF_KEY) === "1";
+  } catch (err) {}
+
+  if (!userPaused) {
+    const autoUnlockAudio = (ev) => {
+      if (ev && ev.target && ev.target.closest && ev.target.closest("#dhMusicBar")) return;
+      startMusic(false);
+      document.removeEventListener("pointerdown", autoUnlockAudio);
+      document.removeEventListener("keydown", autoUnlockAudio);
+    };
+    document.addEventListener("pointerdown", autoUnlockAudio, { once: true });
+    document.addEventListener("keydown", autoUnlockAudio, { once: true });
+  }
+})();
 
 </script>
 </body>
