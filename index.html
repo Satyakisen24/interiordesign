@@ -148,8 +148,8 @@ h3 {
 }
 
 .brand-text span {
-  font-size: 0.65rem;
-  letter-spacing: 0.24em;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-dark);
   font-weight: 600;
@@ -158,9 +158,9 @@ h3 {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1rem;
   list-style: none;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
@@ -177,7 +177,12 @@ h3 {
 .nav-cta {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
+}
+
+.nav-cta .btn {
+  padding: 0.56rem 0.95rem;
+  font-size: 0.78rem;
 }
 
 .btn {
@@ -4047,6 +4052,79 @@ class Interior3DStudio {
       return;
     }
 
+    if (bhkKey === "commercial") {
+      // Commercial Office / Showroom / Clinic 3D Layout — 10.4m x 7.4m
+      this._buildRoomShell(faces, 10.4, h, 7.4, { roomId: "living" });
+      this._addRoomFloor(faces, -2.55, 1.45, 5.15, 4.35, "living", true);
+      this._addRoomFloor(faces, 2.6, 1.45, 5.05, 4.35, "bed2", false);
+      this._addRoomFloor(faces, 2.6, -2.05, 5.05, 3.15, "bed1", false);
+      this._addRoomFloor(faces, -3.15, -2.05, 3.95, 3.15, "kitchen", true);
+
+      // Internal glass & acoustic partitions between Commercial zones
+      this._addDualWallWithDoor(faces, "z", 0.0, -3.7, 3.7, -1.65, 1.35, wh, "living", "bed2");
+      this._addDualWallWithDoor(faces, "x", -0.42, 0.0, 5.2, 2.35, 1.1, wh, "bed2", "bed1");
+      this._addDualWallWithDoor(faces, "x", -0.42, -5.2, 0.0, -2.5, 1.3, wh, "kitchen", "living");
+      this._addDualWallWithDoor(faces, "z", -1.45, -3.7, -0.42, null, 0, wh, "kitchen", "bath");
+
+      // 1. Reception Desk & Client Lounge (roomId: living)
+      this._addBox(faces, -3.05, 0.56, 2.35, 2.55, 1.08, 0.68, lv.wood.dark, { layer: 2 });
+      this._addBox(faces, -3.05, 1.14, 2.35, 2.62, 0.08, 0.74, "#f7f3ed", { layer: 2, marble: true });
+      this._addBox(faces, -3.05, 1.55, 3.28, 2.45, 1.35, 0.08, lv.wood.main, { layer: 2 });
+      this._addBox(faces, -3.05, 1.62, 3.22, 1.65, 0.42, 0.04, light.tint, { layer: 4, emissive: true });
+      if (this.furniture.sofa) {
+        this._addBox(faces, -1.15, 0.22, 1.65, 0.82, 0.34, 2.05, lv.fab, { layer: 2 });
+        this._addBox(faces, -0.82, 0.5, 1.65, 0.16, 0.42, 2.05, lv.fabBack, { layer: 2 });
+      }
+      if (this.furniture.coffeeTable) {
+        this._addBox(faces, -1.95, 0.28, 1.65, 0.58, 0.26, 1.05, "#e6dccb", { layer: 2, marble: true });
+      }
+
+      // 2. Workstation Pods (Center Back)
+      for (const wz of [-2.45, -1.35]) {
+        this._addBox(faces, -2.9, 0.4, wz, 2.45, 0.06, 0.78, lv.wood.main, { layer: 2 });
+        this._addBox(faces, -2.9, 0.76, wz, 2.4, 0.45, 0.05, "#2b3640", { layer: 3 });
+        for (const sx of [-3.6, -2.2]) {
+          this._addBox(faces, sx, 0.66, wz - 0.18, 0.46, 0.28, 0.04, "#1b1f26", { layer: 3 });
+          this._addBox(faces, sx, 0.28, wz + 0.52, 0.44, 0.48, 0.44, lv.fab, { layer: 2 });
+        }
+      }
+
+      // 3. Glass Conference Room (roomId: bed2 -> Front Right)
+      const cf = this._roomStyle("bed2");
+      this._addBox(faces, 2.65, 0.4, 1.75, 2.85, 0.07, 1.25, cf.wood.main, { layer: 2 });
+      this._addBox(faces, 2.65, 0.2, 1.75, 1.45, 0.36, 0.36, "#24262b", { layer: 2 });
+      for (const cx of [1.75, 2.65, 3.55]) {
+        this._addBox(faces, cx, 0.28, 0.85, 0.46, 0.52, 0.46, cf.fab, { layer: 2 });
+        this._addBox(faces, cx, 0.28, 2.65, 0.46, 0.52, 0.46, cf.fab, { layer: 2 });
+      }
+      this._addBox(faces, 4.92, 1.35, 1.75, 0.06, 1.05, 1.85, "#1b1f26", { layer: 3 });
+
+      // 4. Director / Executive Cabin (roomId: bed1 -> Back Right)
+      const ex = this._roomStyle("bed1");
+      this._addBox(faces, 2.85, 0.4, -2.05, 2.15, 0.08, 0.92, ex.wood.dark, { layer: 2 });
+      this._addBox(faces, 2.85, 0.2, -2.05, 1.95, 0.36, 0.78, "#2b241f", { layer: 2 });
+      this._addBox(faces, 2.85, 0.35, -2.85, 0.56, 0.72, 0.54, ex.fab, { layer: 2 });
+      this._addBox(faces, 4.82, 0.78, -2.05, 0.52, 1.48, 2.2, ex.wood.main, { layer: 2 });
+
+      // 5. Pantry Bar & Washroom (kitchen & bath)
+      if (this.furniture.cabinets) {
+        this._addBox(faces, -0.82, 0.44, -2.35, 0.65, 0.82, 2.05, kt.wood.main, { layer: 2 });
+        this._addBox(faces, -0.82, 0.89, -2.35, 0.7, 0.06, 2.1, "#f7f3ed", { layer: 2, marble: true });
+      }
+      if (this.furniture.chandelier) {
+        this._addBox(faces, -2.55, 2.12, 1.55, 1.25, 0.08, 0.45, light.tint, { layer: 4, emissive: true });
+        this._addBox(faces, 2.65, 2.12, 1.75, 1.65, 0.08, 0.45, light.tint, { layer: 4, emissive: true });
+      }
+
+      hotspots.push(
+        { id: "comm_reception", num: "1", pos: [-3.05, 0.95, 2.35], title: "Commercial Reception & Waiting Lounge", spec: "Quartz reception counter, backlit feature logo backdrop, guest seating & acoustic baffles" },
+        { id: "comm_conf", num: "2", pos: [2.65, 0.72, 1.75], title: "6-Seater Glass Conference Room", spec: "Toughened glass partition, custom veneered boardroom table & 4K presentation wall" },
+        { id: "comm_exec", num: "3", pos: [2.85, 0.72, -2.05], title: "Director Executive Cabin", spec: "Acoustic fluted wood panel, executive desk, credenza storage & warm LED coves" },
+        { id: "comm_work", num: "4", pos: [-2.9, 0.65, -1.9], title: "Modular Workstations & Office Pantry", spec: "Ergonomic acoustic workstation bays, cable management & compact quartz coffee pantry" }
+      );
+      return;
+    }
+
     // 4 BHK (~2,100 sq.ft) — 12.2m x 8.8m
     this._buildRoomShell(faces, 12.2, h, 8.8, { roomId: "living" });
     this._addRoomFloor(faces, 0, -2.95, 4.45, 2.85, "kitchen", true);
@@ -4139,79 +4217,6 @@ class Interior3DStudio {
       studyPos: [3.15, 3.85, false],
       lamps: false
     });
-
-    if (bhkKey === "commercial") {
-      // Commercial Office / Showroom / Clinic 3D Layout — 10.4m x 7.4m
-      this._buildRoomShell(faces, 10.4, h, 7.4, { roomId: "living" });
-      this._addRoomFloor(faces, -2.55, 1.45, 5.15, 4.35, "living", true);
-      this._addRoomFloor(faces, 2.6, 1.45, 5.05, 4.35, "bed2", false);
-      this._addRoomFloor(faces, 2.6, -2.05, 5.05, 3.15, "bed1", false);
-      this._addRoomFloor(faces, -3.15, -2.05, 3.95, 3.15, "kitchen", true);
-
-      // Internal glass & acoustic partitions between Commercial zones
-      this._addDualWallWithDoor(faces, "z", 0.0, -3.7, 3.7, -1.65, 1.35, wh, "living", "bed2");
-      this._addDualWallWithDoor(faces, "x", -0.42, 0.0, 5.2, 2.35, 1.1, wh, "bed2", "bed1");
-      this._addDualWallWithDoor(faces, "x", -0.42, -5.2, 0.0, -2.5, 1.3, wh, "kitchen", "living");
-      this._addDualWallWithDoor(faces, "z", -1.45, -3.7, -0.42, null, 0, wh, "kitchen", "bath");
-
-      // 1. Reception Desk & Client Lounge (roomId: living)
-      this._addBox(faces, -3.05, 0.56, 2.35, 2.55, 1.08, 0.68, lv.wood.dark, { layer: 2 });
-      this._addBox(faces, -3.05, 1.14, 2.35, 2.62, 0.08, 0.74, "#f7f3ed", { layer: 2, marble: true });
-      this._addBox(faces, -3.05, 1.55, 3.28, 2.45, 1.35, 0.08, lv.wood.main, { layer: 2 });
-      this._addBox(faces, -3.05, 1.62, 3.22, 1.65, 0.42, 0.04, light.tint, { layer: 4, emissive: true });
-      if (this.furniture.sofa) {
-        this._addBox(faces, -1.15, 0.22, 1.65, 0.82, 0.34, 2.05, lv.fab, { layer: 2 });
-        this._addBox(faces, -0.82, 0.5, 1.65, 0.16, 0.42, 2.05, lv.fabBack, { layer: 2 });
-      }
-      if (this.furniture.coffeeTable) {
-        this._addBox(faces, -1.95, 0.28, 1.65, 0.58, 0.26, 1.05, "#e6dccb", { layer: 2, marble: true });
-      }
-
-      // 2. Workstation Pods (Center Back)
-      for (const wz of [-2.45, -1.35]) {
-        this._addBox(faces, -2.9, 0.4, wz, 2.45, 0.06, 0.78, lv.wood.main, { layer: 2 });
-        this._addBox(faces, -2.9, 0.76, wz, 2.4, 0.45, 0.05, "#2b3640", { layer: 3 });
-        for (const sx of [-3.6, -2.2]) {
-          this._addBox(faces, sx, 0.66, wz - 0.18, 0.46, 0.28, 0.04, "#1b1f26", { layer: 3 });
-          this._addBox(faces, sx, 0.28, wz + 0.52, 0.44, 0.48, 0.44, lv.fab, { layer: 2 });
-        }
-      }
-
-      // 3. Glass Conference Room (roomId: bed2 -> Front Right)
-      const cf = this._roomStyle("bed2");
-      this._addBox(faces, 2.65, 0.4, 1.75, 2.85, 0.07, 1.25, cf.wood.main, { layer: 2 });
-      this._addBox(faces, 2.65, 0.2, 1.75, 1.45, 0.36, 0.36, "#24262b", { layer: 2 });
-      for (const cx of [1.75, 2.65, 3.55]) {
-        this._addBox(faces, cx, 0.28, 0.85, 0.46, 0.52, 0.46, cf.fab, { layer: 2 });
-        this._addBox(faces, cx, 0.28, 2.65, 0.46, 0.52, 0.46, cf.fab, { layer: 2 });
-      }
-      this._addBox(faces, 4.92, 1.35, 1.75, 0.06, 1.05, 1.85, "#1b1f26", { layer: 3 });
-
-      // 4. Director / Executive Cabin (roomId: bed1 -> Back Right)
-      const ex = this._roomStyle("bed1");
-      this._addBox(faces, 2.85, 0.4, -2.05, 2.15, 0.08, 0.92, ex.wood.dark, { layer: 2 });
-      this._addBox(faces, 2.85, 0.2, -2.05, 1.95, 0.36, 0.78, "#2b241f", { layer: 2 });
-      this._addBox(faces, 2.85, 0.35, -2.85, 0.56, 0.72, 0.54, ex.fab, { layer: 2 });
-      this._addBox(faces, 4.82, 0.78, -2.05, 0.52, 1.48, 2.2, ex.wood.main, { layer: 2 });
-
-      // 5. Pantry Bar & Washroom (kitchen & bath)
-      if (this.furniture.cabinets) {
-        this._addBox(faces, -0.82, 0.44, -2.35, 0.65, 0.82, 2.05, kt.wood.main, { layer: 2 });
-        this._addBox(faces, -0.82, 0.89, -2.35, 0.7, 0.06, 2.1, "#f7f3ed", { layer: 2, marble: true });
-      }
-      if (this.furniture.chandelier) {
-        this._addBox(faces, -2.55, 2.12, 1.55, 1.25, 0.08, 0.45, light.tint, { layer: 4, emissive: true });
-        this._addBox(faces, 2.65, 2.12, 1.75, 1.65, 0.08, 0.45, light.tint, { layer: 4, emissive: true });
-      }
-
-      hotspots.push(
-        { id: "comm_reception", num: "1", pos: [-3.05, 0.95, 2.35], title: "Commercial Reception & Waiting Lounge", spec: "Quartz reception counter, backlit feature logo backdrop, guest seating & acoustic baffles" },
-        { id: "comm_conf", num: "2", pos: [2.65, 0.72, 1.75], title: "6-Seater Glass Conference Room", spec: "Toughened glass partition, custom veneered boardroom table & 4K presentation wall" },
-        { id: "comm_exec", num: "3", pos: [2.85, 0.72, -2.05], title: "Director Executive Cabin", spec: "Acoustic fluted wood panel, executive desk, credenza storage & warm LED coves" },
-        { id: "comm_work", num: "4", pos: [-2.9, 0.65, -1.9], title: "Modular Workstations & Office Pantry", spec: "Ergonomic acoustic workstation bays, cable management & compact quartz coffee pantry" }
-      );
-      return;
-    }
 
     hotspots.push(
       { id: "bhk4_salon", num: "1", pos: [0, 0.55, 1.85], title: "4 BHK Penthouse Grand Salon", spec: "Sectional lounge + 6-seat marble dining + 14-ft veranda balcony • Est. ₹4.8L – ₹7.0L" },
