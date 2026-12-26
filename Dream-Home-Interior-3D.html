@@ -1422,6 +1422,8 @@ header, main, footer {
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--gold-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-logout {
@@ -3121,7 +3123,7 @@ class Interior3DStudio {
   setCameraPreset(preset) {
     this.autoRotate = false;
     const baseDist = this._defaultDistForScene();
-    if (preset === "iso") this.target = { yaw: -0.68, pitch: this.sceneKey.startsWith("bhk") ? 0.72 : 0.54, dist: baseDist };
+    if (preset === "iso") this.target = { yaw: -0.68, pitch: (this.sceneKey.startsWith("bhk") || this.sceneKey === "commercial") ? 0.72 : 0.54, dist: baseDist };
     if (preset === "walk") this.target = { yaw: -0.25, pitch: 0.14, dist: baseDist * 0.74 };
     if (preset === "top") this.target = { yaw: 0.0, pitch: 1.48, dist: baseDist * 1.12 };
     if (preset === "ceiling") this.target = { yaw: -0.85, pitch: -0.06, dist: baseDist * 0.88 };
@@ -3252,7 +3254,7 @@ class Interior3DStudio {
     const wall = style.wall;
     const wood = style.wood;
     const light = this._activeLight();
-    const isBhk = this.sceneKey.startsWith("bhk");
+    const isBhk = this.sceneKey.startsWith("bhk") || this.sceneKey === "commercial";
     const shellH = isBhk
       ? (this.wallMode === "low" ? 1.15 : this.wallMode === "full" ? h : 2.15)
       : h;
