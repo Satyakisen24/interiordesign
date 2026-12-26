@@ -986,6 +986,69 @@ h3 {
   color: var(--heading);
 }
 
+.qr-loc-box {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.qr-loc-box:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.qr-loc-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.qr-loc-meta strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--gold-dark);
+  margin-bottom: 0.2rem;
+}
+
+.qr-loc-meta span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.footer-qr-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-qr-card img {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 3px;
+  image-rendering: pixelated;
+}
+
 .team-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2543,6 +2606,13 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
             <a class="contact-link" href="tel:+916291941617">📞 Call: +91 62919 41617</a>
             <a class="contact-link" href="https://wa.me/916291941617" target="_blank" rel="noopener">💬 WhatsApp: +91 62919 41617</a>
             <a class="contact-link" href="mailto:dhomekolkata@gmail.com">✉ Mail ID: dhomekolkata@gmail.com</a>
+            <a class="qr-loc-box" href="https://maps.google.com/?q=Sir+Ramesh+Mitra+Road,+Kolkata+132" target="_blank" rel="noopener" title="Scan QR or click to open Studio Location on Google Maps">
+              <img class="qr-loc-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2CAIAAABqcO2fAAAEeElEQVR42u3dwY3bMBCG0XGQAtJAzum/nD2ngXSgFLAXQ+D8HMrvnZNdr/1BkAck9bquq+C5fngLkDhIHCQOEgeJg8RB4kgcJA4SB4mDxEHiIHEkDhIHiYPEQeIgcZA4SJzn+7nqB/3683vjn/Hv6++NV5j8X3v/9qd+pq7iIHEkDhIHiUMdPlGZ9k2/bxJy7yevejfuvcJVn9eJ0xtXcdyogMRB4iBxqKMmKslv+snv7N9fzzszlnd++6qZxr1XeOJn6ioOEkfiIHGQONQHTFRq656R5MqNe79r1dTl3oQnOeVwFQeJg8RB4kgcykRlpOSqjGn7ZVZNeFzFQeIgcZA4SBxqwERl7yqIVSs37s0r7q0/Se5UOvEzdRUHiSNxkDhIHOpxE5Vp6yJWnX/Sd5JJ8t884zN1FQeJI3GQOEgcNnld11Wfseungs9c7lujMm3G4ioOEgeJg8RB4pQ1KpWeYPQ943jVtCQ5P0nu1kk+x2fVu+EqDhJH4iBxkDiUNSoDvrPv/aY//x1LrurpW0XjKo4bFZA4SBwkDvW4c1RWrQBJrmzZu4an2p747BwVcKMCEgeJg8ShDtn1k3wO8rRpSQWnLsldSKv+UldxkDhIHImDxKE+YNdP3wmuyZUb006mPfG0E7t+wI0KSBwkDhKnTFSqd8Zy4nN++15h3/kw06ZbyffZVRw3KiBxkDhIHOpxE5W+Scj86UTyRNlpT2pOPs3ZVRw3KiBxkDhIHOqok2kreCLK/GcKn7iOJTn3cBUHiYPEkThIHMrJtPGzWE/cidN3Ssn3f9M3Bbr3WSQ/U1dx3KiAxEHiIHGoo06mTT7vZu/ZsMn1Ocn9RCe+z67iuFEBiYPEQeJQR61RSZ4usvfE1FWrMpKm/fbk1MVVHDcqIHGQOEgc6qhdP6u+6Sd34kw7h7ZvBrV36mKNCkgcJA4SR+JQdv3Ez2vdu2Ym+QScvt06yd1VnvUDblRA4iBxJA5lolLpc1+Tz1yutulN8u/a+5TqaTMWV3HcqIDEQeIgcajDd/2segpMbT3fI3nqbN9+mVVTl2n7iVzFcaMCEgeJg8ShDl+j0re+om+3To0/FWTafCm5v8lVHCSOxEHiIHGoDzhHJbnaJHkGyIlnyMx/513FQeIgcSQOEofy9OSRazlW/fbk+oppp6+s2hnkHBVwowISB4kjcSgTlWPPhk1KThX6zkjZOylyFQeJI3GQOEgc6nETleSKlPmnpqw603XvmSTJU3BdxUHiIHEkDhKHMlEZsBtl7+msyX1Az1hl5CoOEgeJI3GQOJSJygDTTjtJPl06uT5n/hzGVRw3KiBxkDhIHMpEpfm7f99+onf+173TRfrmMH27mZxMC25UQOIgcSQOZaJSE/fvrJpOPOM821WTkL5P2cm0IHGQOBIHiUOZqIzcD3Jv7UTfHKbvacV9e4VWTZw86wckDhIHiSNxONzrui7vAq7iIHGQOEgcJA4SB4kjcZA4SBwkDhIHiYPEkThIHCQOEgeJg8RB4iBxJA4n+w/Zq+URpHEeTwAAAABJRU5ErkJggg==" alt="QR Code for Studio Address Location" />
+              <div class="qr-loc-meta">
+                <strong>📍 Scan for Address Location</strong>
+                <span>Sir Ramesh Mitra Road, Kolkata - 132<br/>Tap or scan to open Google Maps</span>
+              </div>
+            </a>
           </article>
         </div>
       </div>
@@ -2571,11 +2641,18 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
         <div>
           <h4>Kolkata Studio</h4>
           <ul>
-            <li>Sir Ramesh Mitra Road, Kolkata - 132</li>
+            <li><a href="https://maps.google.com/?q=Sir+Ramesh+Mitra+Road,+Kolkata+132" target="_blank" rel="noopener">📍 Sir Ramesh Mitra Road, Kolkata - 132</a></li>
             <li><a href="mailto:dhomekolkata@gmail.com">dhomekolkata@gmail.com</a></li>
             <li><a href="tel:+919748090966">+91 97480 90966</a></li>
             <li><a href="tel:+916291941617">+91 62919 41617</a></li>
           </ul>
+          <a class="footer-qr-card" href="https://maps.google.com/?q=Sir+Ramesh+Mitra+Road,+Kolkata+132" target="_blank" rel="noopener" title="Scan QR for Google Maps Location">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2CAIAAABqcO2fAAAEeElEQVR42u3dwY3bMBCG0XGQAtJAzum/nD2ngXSgFLAXQ+D8HMrvnZNdr/1BkAck9bquq+C5fngLkDhIHCQOEgeJg8RB4kgcJA4SB4mDxEHiIHEkDhIHiYPEQeIgcZA4SJzn+7nqB/3683vjn/Hv6++NV5j8X3v/9qd+pq7iIHEkDhIHiUMdPlGZ9k2/bxJy7yevejfuvcJVn9eJ0xtXcdyogMRB4iBxqKMmKslv+snv7N9fzzszlnd++6qZxr1XeOJn6ioOEkfiIHGQONQHTFRq656R5MqNe79r1dTl3oQnOeVwFQeJg8RB4kgcykRlpOSqjGn7ZVZNeFzFQeIgcZA4SBxqwERl7yqIVSs37s0r7q0/Se5UOvEzdRUHiSNxkDhIHOpxE5Vp6yJWnX/Sd5JJ8t884zN1FQeJI3GQOEgcNnld11Wfseungs9c7lujMm3G4ioOEgeJg8RB4pQ1KpWeYPQ943jVtCQ5P0nu1kk+x2fVu+EqDhJH4iBxkDiUNSoDvrPv/aY//x1LrurpW0XjKo4bFZA4SBwkDvW4c1RWrQBJrmzZu4an2p747BwVcKMCEgeJg8ShDtn1k3wO8rRpSQWnLsldSKv+UldxkDhIHImDxKE+YNdP3wmuyZUb006mPfG0E7t+wI0KSBwkDhKnTFSqd8Zy4nN++15h3/kw06ZbyffZVRw3KiBxkDhIHOpxE5W+Scj86UTyRNlpT2pOPs3ZVRw3KiBxkDhIHOqok2kreCLK/GcKn7iOJTn3cBUHiYPEkThIHMrJtPGzWE/cidN3Ssn3f9M3Bbr3WSQ/U1dx3KiAxEHiIHGoo06mTT7vZu/ZsMn1Ocn9RCe+z67iuFEBiYPEQeJQR61RSZ4usvfE1FWrMpKm/fbk1MVVHDcqIHGQOEgc6qhdP6u+6Sd34kw7h7ZvBrV36mKNCkgcJA4SR+JQdv3Ez2vdu2Ym+QScvt06yd1VnvUDblRA4iBxJA5lolLpc1+Tz1yutulN8u/a+5TqaTMWV3HcqIDEQeIgcajDd/2segpMbT3fI3nqbN9+mVVTl2n7iVzFcaMCEgeJg8ShDl+j0re+om+3To0/FWTafCm5v8lVHCSOxEHiIHGoDzhHJbnaJHkGyIlnyMx/513FQeIgcSQOEofy9OSRazlW/fbk+oppp6+s2hnkHBVwowISB4kjcSgTlWPPhk1KThX6zkjZOylyFQeJI3GQOEgc6nETleSKlPmnpqw603XvmSTJU3BdxUHiIHEkDhKHMlEZsBtl7+msyX1Az1hl5CoOEgeJI3GQOJSJygDTTjtJPl06uT5n/hzGVRw3KiBxkDhIHMpEpfm7f99+onf+173TRfrmMH27mZxMC25UQOIgcSQOZaJSE/fvrJpOPOM821WTkL5P2cm0IHGQOBIHiUOZqIzcD3Jv7UTfHKbvacV9e4VWTZw86wckDhIHiSNxONzrui7vAq7iIHGQOEgcJA4SB4kjcZA4SBwkDhIHiYPEkThIHCQOEgeJg8RB4iBxJA4n+w/Zq+URpHEeTwAAAABJRU5ErkJggg==" alt="Studio Address QR Code" />
+            <div style="font-size:0.78rem; color:rgba(248,243,234,0.86); line-height:1.45;">
+              <strong style="color:var(--gold-light); display:block;">Scan Location QR</strong>
+              <span>Google Maps Directions</span>
+            </div>
+          </a>
         </div>
       </div>
       <div class="footer-bottom">
