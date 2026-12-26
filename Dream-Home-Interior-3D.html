@@ -1436,64 +1436,15 @@ header, main, footer {
   font-size: 0.76rem;
 }
 
-/* Floating Sacred Ambient Music Player (Om Vani Pad Mein) */
-.dh-music-bar {
+.yt-bg-audio-host {
   position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 260;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.48rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(12, 32, 23, 0.92);
-  border: 1px solid rgba(240, 201, 117, 0.42);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(8px);
-  color: #f8f2e7;
-}
-
-.dh-music-btn {
-  padding: 0.34rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(240, 201, 117, 0.55);
-  background: linear-gradient(135deg, #c92a3d 0%, #194734 100%);
-  color: #fff8ec;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.dh-music-meta {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.dh-music-meta strong {
-  font-size: 0.76rem;
-  color: #f0c975;
-  white-space: nowrap;
-}
-
-.dh-music-meta span {
-  font-size: 0.65rem;
-  color: rgba(248, 242, 231, 0.78);
-  white-space: nowrap;
-}
-
-.dh-music-vol {
-  width: 62px;
-  accent-color: #f0c975;
-  cursor: pointer;
-}
-
-@media (max-width: 600px) {
-  .dh-music-vol {
-    display: none;
-  }
+  left: -9999px;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0.001;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 /* Auth Tabs inside Register / Login Modal */
@@ -2729,15 +2680,8 @@ body[data-webtheme="classic"] .xmas-ribbon { background: linear-gradient(90deg, 
     </div>
   </footer>
 
-  <!-- Floating Ambient Music Player: Om Vani Pad Mein -->
-  <div class="dh-music-bar" id="dhMusicBar" aria-label="Om Vani Pad Mein Ambient Music">
-    <button type="button" class="dh-music-btn" id="btnMusicToggle" title="Play / Pause Om Vani Pad Mein">▶ Play</button>
-    <div class="dh-music-meta">
-      <strong>ॐ Om Vani Pad Mein</strong>
-      <span id="musicStatusText">Meditative Chant • Tap Play</span>
-    </div>
-    <input type="range" id="musicVolSlider" class="dh-music-vol" min="0" max="100" value="45" title="Music Volume" />
-  </div>
+  <!-- Hidden Autoplay YouTube Background Audio Host (mvBLSJWk6HE, No UI Buttons) -->
+  <div id="ytMusicHost" class="yt-bg-audio-host" aria-hidden="true"></div>
 
   <!-- Client Register & Login Popup Gate (Sends to Sandipan's WhatsApp & Logs Client In) -->
   <div class="reg-modal-backdrop active" id="regModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
@@ -5114,222 +5058,189 @@ if (xmasSnowCanvas) {
   tickSnow();
 }
 
-// Serene Web Audio Meditative Mantra & Singing Bowl Engine ("Om Vani Pad Mein")
-(function initOmVaniMusic() {
-  const btnToggle = document.getElementById("btnMusicToggle");
-  const statusText = document.getElementById("musicStatusText");
-  const volSlider = document.getElementById("musicVolSlider");
-  const MUSIC_PREF_KEY = "dhOmVaniPaused_v1";
+// Background Autoplay Music: Official YouTube IFrame (https://youtu.be/mvBLSJWk6HE) with Zero Buttons + Offline Fallback
+(function initAutoBackgroundMusic() {
+  const YT_VIDEO_ID = "mvBLSJWk6HE";
+  const ytHost = document.getElementById("ytMusicHost");
+  const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
 
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytFailed = !isHttp || !ytHost;
+  let fallbackStarted = false;
+
+  // Fallback meditative synthesizer (runs only if offline / file:// / YouTube embed blocked)
   let ctx = null;
   let masterGain = null;
   let delayNode = null;
   let droneNodes = [];
-  let isPlaying = false;
-  let cycleTimer = null;
+  let isFallbackPlaying = false;
   let stepIdx = 0;
 
-  // 6 sacred meditative syllables ("Om — Va — Ni — Pad — Me — Hum")
   const mantraCadence = [
-    { label: "ॐ Om", freq: 136.1, f1: 420, f2: 820, dur: 2.4 },
-    { label: "Va", freq: 162.8, f1: 680, f2: 1120, dur: 1.5 },
-    { label: "Ni", freq: 181.7, f1: 310, f2: 2050, dur: 1.4 },
-    { label: "Pad", freq: 204.15, f1: 640, f2: 1180, dur: 1.4 },
-    { label: "Me", freq: 181.7, f1: 460, f2: 1680, dur: 1.5 },
-    { label: "Mein (ॐ)", freq: 136.1, f1: 340, f2: 740, dur: 2.6 }
+    { freq: 136.1, f1: 420, f2: 820, dur: 2.4 },
+    { freq: 162.8, f1: 680, f2: 1120, dur: 1.5 },
+    { freq: 181.7, f1: 310, f2: 2050, dur: 1.4 },
+    { freq: 204.15, f1: 640, f2: 1180, dur: 1.4 },
+    { freq: 181.7, f1: 460, f2: 1680, dur: 1.5 },
+    { freq: 136.1, f1: 340, f2: 740, dur: 2.6 }
   ];
 
-  function currentVol() {
-    const raw = volSlider ? Number(volSlider.value) : 45;
-    return Math.max(0, Math.min(1, raw / 100)) * 0.42;
-  }
-
-  function ensureContext() {
-    if (ctx) return ctx;
+  function startFallbackSynth() {
+    if (isFallbackPlaying) return;
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtor) return null;
-    ctx = new AudioCtor();
+    if (!AudioCtor) return;
+    if (!ctx) {
+      ctx = new AudioCtor();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.18;
+      delayNode = ctx.createDelay(1.0);
+      delayNode.delayTime.value = 0.42;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.34;
+      const damp = ctx.createBiquadFilter();
+      damp.type = "lowpass";
+      damp.frequency.value = 1150;
+      delayNode.connect(damp);
+      damp.connect(fb);
+      fb.connect(delayNode);
+      delayNode.connect(masterGain);
+      masterGain.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    isFallbackPlaying = true;
+    fallbackStarted = true;
 
-    masterGain = ctx.createGain();
-    masterGain.gain.value = currentVol();
-
-    delayNode = ctx.createDelay(1.0);
-    delayNode.delayTime.value = 0.42;
-    const fb = ctx.createGain();
-    fb.gain.value = 0.34;
-    const damp = ctx.createBiquadFilter();
-    damp.type = "lowpass";
-    damp.frequency.value = 1150;
-
-    delayNode.connect(damp);
-    damp.connect(fb);
-    fb.connect(delayNode);
-    delayNode.connect(masterGain);
-    masterGain.connect(ctx.destination);
-    return ctx;
-  }
-
-  function startDrone() {
-    if (!ctx || droneNodes.length) return;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 460;
-    const dGain = ctx.createGain();
-    dGain.gain.value = 0.22;
-    lp.connect(dGain);
-    dGain.connect(masterGain);
-    dGain.connect(delayNode);
-
-    [136.1, 204.15, 272.2].forEach((hz, idx) => {
-      const osc = ctx.createOscillator();
-      osc.type = idx === 0 ? "sine" : "triangle";
-      osc.frequency.value = hz;
-      const g = ctx.createGain();
-      g.gain.value = idx === 0 ? 0.52 : idx === 1 ? 0.24 : 0.14;
-      osc.connect(g);
-      g.connect(lp);
-      osc.start();
-      droneNodes.push({ osc, g });
-    });
-  }
-
-  function stopDrone() {
-    droneNodes.forEach(({ osc }) => {
-      try { osc.stop(); osc.disconnect(); } catch (err) {}
-    });
-    droneNodes = [];
-  }
-
-  function playTibetanBell(now) {
-    if (!ctx || !masterGain) return;
-    [544.4, 816.6].forEach((hz, idx) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = hz;
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.09 : 0.04, now + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-      osc.connect(g);
-      g.connect(masterGain);
-      g.connect(delayNode);
-      osc.start(now);
-      osc.stop(now + 3.5);
-    });
-  }
-
-  function scheduleNextSyllable() {
-    if (!isPlaying || !ctx) return;
-    const s = mantraCadence[stepIdx % mantraCadence.length];
-    const now = ctx.currentTime;
-
-    if (stepIdx % mantraCadence.length === 0) {
-      playTibetanBell(now);
+    if (!droneNodes.length) {
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 460;
+      const dGain = ctx.createGain();
+      dGain.gain.value = 0.22;
+      lp.connect(dGain);
+      dGain.connect(masterGain);
+      dGain.connect(delayNode);
+      [136.1, 204.15, 272.2].forEach((hz, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.value = hz;
+        const g = ctx.createGain();
+        g.gain.value = idx === 0 ? 0.52 : idx === 1 ? 0.24 : 0.14;
+        osc.connect(g);
+        g.connect(lp);
+        osc.start();
+        droneNodes.push(osc);
+      });
     }
 
-    // Warm vocal formant voice
-    const src1 = ctx.createOscillator();
-    const src2 = ctx.createOscillator();
-    src1.type = "sawtooth";
-    src2.type = "triangle";
-    src1.frequency.setValueAtTime(s.freq, now);
-    src2.frequency.setValueAtTime(s.freq * 1.003, now);
-
-    const f1 = ctx.createBiquadFilter();
-    f1.type = "bandpass";
-    f1.frequency.setValueAtTime(s.f1, now);
-    f1.Q.value = 3.2;
-
-    const f2 = ctx.createBiquadFilter();
-    f2.type = "bandpass";
-    f2.frequency.setValueAtTime(s.f2, now);
-    f2.Q.value = 4.2;
-
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.24, now + 0.65);
-    env.gain.linearRampToValueAtTime(0.18, now + s.dur * 0.65);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + s.dur);
-
-    src1.connect(f1);
-    src2.connect(f2);
-    f1.connect(env);
-    f2.connect(env);
-    env.connect(masterGain);
-    env.connect(delayNode);
-
-    src1.start(now);
-    src2.start(now);
-    src1.stop(now + s.dur + 0.05);
-    src2.stop(now + s.dur + 0.05);
-
-    if (statusText) statusText.textContent = `Chanting: ${s.label}`;
-    stepIdx += 1;
-    cycleTimer = window.setTimeout(scheduleNextSyllable, (s.dur - 0.18) * 1000);
+    function nextSyllable() {
+      if (!isFallbackPlaying || !ctx) return;
+      const s = mantraCadence[stepIdx % mantraCadence.length];
+      const now = ctx.currentTime;
+      const src1 = ctx.createOscillator();
+      const src2 = ctx.createOscillator();
+      src1.type = "sawtooth";
+      src2.type = "triangle";
+      src1.frequency.setValueAtTime(s.freq, now);
+      src2.frequency.setValueAtTime(s.freq * 1.003, now);
+      const f1 = ctx.createBiquadFilter();
+      f1.type = "bandpass";
+      f1.frequency.setValueAtTime(s.f1, now);
+      f1.Q.value = 3.2;
+      const f2 = ctx.createBiquadFilter();
+      f2.type = "bandpass";
+      f2.frequency.setValueAtTime(s.f2, now);
+      f2.Q.value = 4.2;
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.24, now + 0.65);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + s.dur);
+      src1.connect(f1);
+      src2.connect(f2);
+      f1.connect(env);
+      f2.connect(env);
+      env.connect(masterGain);
+      env.connect(delayNode);
+      src1.start(now);
+      src2.start(now);
+      src1.stop(now + s.dur + 0.05);
+      src2.stop(now + s.dur + 0.05);
+      stepIdx += 1;
+      window.setTimeout(nextSyllable, (s.dur - 0.18) * 1000);
+    }
+    nextSyllable();
   }
 
-  function startMusic(fromUserGesture = false) {
-    const audio = ensureContext();
-    if (!audio) return;
-    if (audio.state === "suspended") {
-      audio.resume().catch(() => {});
-    }
-    if (isPlaying) return;
-    isPlaying = true;
-    startDrone();
-    scheduleNextSyllable();
-    if (btnToggle) btnToggle.textContent = "⏸ Pause";
-    if (fromUserGesture) {
-      try { localStorage.setItem(MUSIC_PREF_KEY, "0"); } catch (err) {}
+  function unlockSoundPlayback() {
+    if (ytReady && ytPlayer && !ytFailed) {
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(65);
+        ytPlayer.playVideo();
+      } catch (err) {}
+    } else if (ytFailed && !fallbackStarted) {
+      startFallbackSynth();
     }
   }
 
-  function pauseMusic(fromUserGesture = true) {
-    isPlaying = false;
-    if (cycleTimer) {
-      clearTimeout(cycleTimer);
-      cycleTimer = null;
-    }
-    stopDrone();
-    if (btnToggle) btnToggle.textContent = "▶ Play";
-    if (statusText) statusText.textContent = "Paused • Tap Play";
-    if (fromUserGesture) {
-      try { localStorage.setItem(MUSIC_PREF_KEY, "1"); } catch (err) {}
-    }
-  }
-
-  if (btnToggle) {
-    btnToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (isPlaying) pauseMusic(true);
-      else startMusic(true);
-    });
-  }
-
-  if (volSlider) {
-    volSlider.addEventListener("input", () => {
-      if (masterGain && ctx) {
-        masterGain.gain.setTargetAtTime(currentVol(), ctx.currentTime, 0.05);
+  if (isHttp && ytHost) {
+    window.onYouTubeIframeAPIReady = function () {
+      try {
+        ytPlayer = new YT.Player("ytMusicHost", {
+          width: "1",
+          height: "1",
+          videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            iv_load_policy: 3,
+            loop: 1,
+            playlist: YT_VIDEO_ID,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+            mute: 1,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: (ev) => {
+              ytReady = true;
+              try {
+                ev.target.playVideo();
+                ev.target.unMute();
+                ev.target.setVolume(65);
+              } catch (err) {}
+            },
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.ENDED) {
+                try { ev.target.playVideo(); } catch (err) {}
+              }
+            },
+            onError: () => {
+              ytFailed = true;
+              startFallbackSynth();
+            }
+          }
+        });
+      } catch (err) {
+        ytFailed = true;
       }
-    });
-  }
-
-  // Gently start ambient music on first interaction unless user explicitly paused it
-  let userPaused = false;
-  try {
-    userPaused = localStorage.getItem(MUSIC_PREF_KEY) === "1";
-  } catch (err) {}
-
-  if (!userPaused) {
-    const autoUnlockAudio = (ev) => {
-      if (ev && ev.target && ev.target.closest && ev.target.closest("#dhMusicBar")) return;
-      startMusic(false);
-      document.removeEventListener("pointerdown", autoUnlockAudio);
-      document.removeEventListener("keydown", autoUnlockAudio);
     };
-    document.addEventListener("pointerdown", autoUnlockAudio, { once: true });
-    document.addEventListener("keydown", autoUnlockAudio, { once: true });
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    tag.onerror = () => {
+      ytFailed = true;
+    };
+    document.head.appendChild(tag);
   }
+
+  ["pointerdown", "keydown", "touchstart", "click"].forEach((evt) => {
+    document.addEventListener(evt, unlockSoundPlayback, { once: true, capture: true });
+  });
 })();
 
 </script>
